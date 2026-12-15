@@ -9,6 +9,7 @@ import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { useEffect, useMemo, useRef, useState, type MutableRefObject } from 'react';
 import * as THREE from 'three';
 import { color } from '@/design/tokens';
+import { Instruments } from './Instruments';
 
 /** Ruido de valor 2D determinista (sin dependencias). */
 function hash(x: number, y: number) {
@@ -240,12 +241,40 @@ function Ascent({ progress }: { progress: MutableRefObject<number> }) {
   return null;
 }
 
+/**
+ * Vigila los primeros segundos: si el equipo no sostiene una animación fluida,
+ * avisa una vez para que la portada pase al video en bucle (DEMO.md, plan B).
+ */
+function Watchdog({ onSlow }: { onSlow?: () => void }) {
+  const sample = useRef({ frames: 0, time: 0, start: -1, done: false });
+  useFrame((_, delta) => {
+    const s = sample.current;
+    if (s.done || !onSlow) return;
+    s.time += delta;
+    // El primer segundo se descarta: ahí compila sombreadores y sube geometría.
+    if (s.time < 1) return;
+    if (s.start < 0) {
+      s.start = s.time;
+      return;
+    }
+    s.frames += 1;
+    const span = s.time - s.start;
+    if (span >= 2.5) {
+      s.done = true;
+      if (s.frames / span < 24) onSlow();
+    }
+  });
+  return null;
+}
+
 export interface MountainSceneProps {
   /** 0 al llegar, 1 cuando el hero salió de la vista. */
   progress: MutableRefObject<number>;
+  /** Se llama una vez si el equipo no mueve la escena con fluidez. */
+  onSlow?: () => void;
 }
 
-export default function MountainScene({ progress }: MountainSceneProps) {
+export default function MountainScene({ progress, onSlow }: MountainSceneProps) {
   const wrapper = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(true);
 
@@ -272,7 +301,9 @@ export default function MountainScene({ progress }: MountainSceneProps) {
         <Mountain />
         <Fog progress={progress} />
         <RisingLight />
+        <Instruments progress={progress} />
         <Ascent progress={progress} />
+        <Watchdog onSlow={onSlow} />
       </Canvas>
     </div>
   );
