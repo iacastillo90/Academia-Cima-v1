@@ -14,19 +14,43 @@ export interface GradeRowProps {
   /** Texto tal como lo escribe el profesor: "4,3" o "4.3". */
   value: string;
   onChange: (value: string) => void;
+  /**
+   * false dentro de un grupo por estudiante (Clase de hoy): el nombre va una sola vez arriba
+   * y la fila muestra solo la habilidad. El nombre sigue en la etiqueta accesible.
+   */
+  showName?: boolean;
+  /** Gancho para la simulación (D-023). */
+  simId?: string;
 }
 
 /** Fila de calificación rápida de la Clase de hoy. */
-export function GradeRow({ studentName, skill, weight, value, onChange }: GradeRowProps) {
+export function GradeRow({
+  studentName,
+  skill,
+  weight,
+  value,
+  onChange,
+  showName = true,
+  simId,
+}: GradeRowProps) {
   const id = useId();
   const invalid = value.trim() !== '' && parseScore(value) === null;
   return (
     <div className={styles.row}>
       <div className={styles.who}>
-        <span className={styles.name}>{studentName}</span>
-        <span className={styles.skill}>
-          {skill}, pesa {formatPercent(weight)}
-        </span>
+        {showName ? (
+          <>
+            <span className={styles.name}>{studentName}</span>
+            <span className={styles.skill}>
+              {skill}, pesa {formatPercent(weight)}
+            </span>
+          </>
+        ) : (
+          <>
+            <span className={styles.name}>{skill}</span>
+            <span className={styles.skill}>Pesa {formatPercent(weight)}</span>
+          </>
+        )}
       </div>
       <div className={styles.score}>
         <label htmlFor={id} className="visually-hidden">
@@ -41,6 +65,7 @@ export function GradeRow({ studentName, skill, weight, value, onChange }: GradeR
           needsSupport={invalid}
           aria-describedby={invalid ? `${id}-support` : undefined}
           className={styles.input}
+          data-sim={simId}
         />
       </div>
       {invalid && (

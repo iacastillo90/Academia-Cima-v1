@@ -35,8 +35,8 @@ Pares verificados: `piedra` sobre `niebla` 12,58:1 · `noche` sobre `alba` 9,90:
 |---|---|---|
 | Piano | `--color-piano` / `--color-piano-contra` | marfil `#EFE6D2` / ébano `#1C1A1F` |
 | Canto | `--color-canto` | alba `#E8B65A` |
-| Guitarra | `--color-guitarra` | madera `#A0673A` |
-| Batería | `--color-bateria` | cobre `#B5652E` |
+| Guitarra | `--color-guitarra` | madera `#8C6A3F` |
+| Batería | `--color-bateria` | cobre `#B8502A` |
 
 El acento del instrumento es sutil: un filo, un halo, el color de la luz de la escena. Nunca un fondo completo.
 

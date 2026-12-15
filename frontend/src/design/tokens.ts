@@ -17,8 +17,8 @@ export const color = {
 export const instrumentColor = {
   piano: '#EFE6D2',
   canto: '#E8B65A',
-  guitarra: '#A0673A',
-  bateria: '#B5652E',
+  guitarra: '#8C6A3F',
+  bateria: '#B8502A',
 } as const;
 
 /** Curvas como arreglos cubic-bezier, para motion y GSAP (CustomEase). */
