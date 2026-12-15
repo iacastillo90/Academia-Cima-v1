@@ -114,3 +114,5 @@ En esta versión estática (D-022) no hay seed ni proveedor de IA: los datos son
 - [ ] Reporte IA probado con el proveedor real y con mock.
 - [ ] Sin errores en la consola en ninguna pantalla del guion.
 - [ ] Video de respaldo grabado.
+- [ ] Datos de contacto reales en `frontend/src/lib/demo/contact.ts` (hoy son marcadores: correo `.example`, teléfono en ceros, sede y redes "por confirmar").
+- [ ] Textos de clases, equipo e historia revisados por la academia (`frontend/src/lib/demo/academy.ts`, D-020).

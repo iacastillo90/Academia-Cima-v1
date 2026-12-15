@@ -19,6 +19,12 @@ const PATHS = {
   salir: 'M14 5H6.5v14H14M10.5 12h9M16.5 8.5 20 12l-3.5 3.5',
   menu: 'M4.5 7h15M4.5 12h15M4.5 17h15',
   cerrar: 'M6 6l12 12M18 6 6 18',
+  correo: 'M4 6.5h16v11H4zM4.5 7l7.5 6 7.5-6',
+  telefono:
+    'M7 4.5h3l1.5 4-2 1.3a10 10 0 0 0 4.7 4.7l1.3-2 4 1.5v3a2 2 0 0 1-2 2A15 15 0 0 1 5 6.5a2 2 0 0 1 2-2z',
+  ubicacion:
+    'M12 20.5s-6-5.6-6-10.5a6 6 0 0 1 12 0c0 4.9-6 10.5-6 10.5zM12 12a2 2 0 1 0 0-4 2 2 0 0 0 0 4z',
+  reloj: 'M12 20a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM12 7.5V12l3 2',
 } as const;
 
 export type IconName = keyof typeof PATHS;

@@ -89,9 +89,23 @@ export const SCRIPT: readonly SimStep[] = [
   },
   {
     scene: 0,
-    caption: 'Cuatro instrumentos, cada uno con su propia identidad.',
+    caption: 'Qué se enseña: cada instrumento con su temario, edades y profesor.',
     target: '#instrumentos',
-    hold: 2600,
+    hold: 3000,
+  },
+  {
+    scene: 0,
+    caption: 'Canto: respiración, afinación y cuidado de la voz.',
+    target: sim('clase-canto'),
+    action: 'click',
+    hold: 2400,
+  },
+  {
+    scene: 0,
+    caption: 'Batería: coordinación, lectura rítmica y groove.',
+    target: sim('clase-bateria'),
+    action: 'click',
+    hold: 2400,
   },
   {
     scene: 0,
@@ -102,8 +116,22 @@ export const SCRIPT: readonly SimStep[] = [
   },
   {
     scene: 0,
+    caption: 'Quiénes somos: la historia de la academia y quiénes enseñan.',
+    target: '#nosotros',
+    action: 'scroll',
+    hold: 3400,
+  },
+  {
+    scene: 0,
     caption: 'Voces de familias y estudiantes.',
     target: '#testimonios',
+    action: 'scroll',
+    hold: 3000,
+  },
+  {
+    scene: 0,
+    caption: 'Y cómo encontrarnos: correo, teléfono, sede y horario de atención.',
+    target: '#contacto',
     action: 'scroll',
     hold: 3000,
   },
