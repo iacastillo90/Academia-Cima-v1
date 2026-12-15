@@ -1,8 +1,9 @@
 'use client';
 
 import { useState } from 'react';
-import { GradeRow, parseScore } from '@/components/molecules/GradeRow/GradeRow';
+import { GradeRow } from '@/components/molecules/GradeRow/GradeRow';
 import { formatScore } from '@/lib/format';
+import { parseScore } from '@/lib/grades';
 import styles from '../styleguide.module.css';
 
 // Habilidades provisionales: los nombres reales de las 12 habilidades llegan con el seed (H2).

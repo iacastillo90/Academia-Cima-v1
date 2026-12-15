@@ -3,6 +3,7 @@
 import { useId } from 'react';
 import { Input } from '@/components/atoms/Input/Input';
 import { formatPercent } from '@/lib/format';
+import { parseScore } from '@/lib/grades';
 import styles from './GradeRow.module.css';
 
 export interface GradeRowProps {
@@ -13,15 +14,6 @@ export interface GradeRowProps {
   /** Texto tal como lo escribe el profesor: "4,3" o "4.3". */
   value: string;
   onChange: (value: string) => void;
-}
-
-/** Convierte "4,3" en 4.3. Devuelve null si no es una nota válida entre 0 y 5. */
-export function parseScore(raw: string): number | null {
-  const trimmed = raw.trim();
-  if (!trimmed) return null;
-  const n = Number(trimmed.replace(',', '.'));
-  if (!Number.isFinite(n) || n < 0 || n > 5) return null;
-  return Math.round(n * 10) / 10;
 }
 
 /** Fila de calificación rápida de la Clase de hoy. */
@@ -53,7 +45,7 @@ export function GradeRow({ studentName, skill, weight, value, onChange }: GradeR
       </div>
       {invalid && (
         <p id={`${id}-support`} className={styles.support}>
-          Escribe una nota entre 0,0 y 5,0.
+          Escribe una nota entre 0,0 y 5,0, con un decimal como máximo.
         </p>
       )}
     </div>
