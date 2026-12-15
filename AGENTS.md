@@ -78,6 +78,7 @@ Fase actual: **demo** para presentar al cliente. Moneda: pesos colombianos (COP)
   - Componentes 3D (React Three Fiber + drei) y Rive solo en cliente: `next/dynamic` con `ssr: false`, y siempre con su versión de respaldo (póster estático o SVG).
   - Organización atómica (`atoms/`, `molecules/`, `organisms/`, `templates/`) sin sobre-fragmentar: un componente se divide solo cuando la parte se reutiliza.
   - Si se usa shadcn/ui u otra librería base, se reestiliza por completo con los tokens de `cima-design`; nada puede verse con su estilo por defecto.
+  - Las reglas del proyecto mandan; para APIs de Next sigue `frontend/AGENTS.md` (lo genera `next dev` y apunta a la guía de la versión instalada en `node_modules/next/dist/docs/`).
 - **IA**: un wrapper con proveedor intercambiable por `LLM_PROVIDER` (`groq | gemini | deepseek | qwen | mock`). El modo `mock` debe funcionar sin API key para que la demo nunca falle.
 - **Texto a voz**: Web Speech API en el navegador.
 - **Pagos**: simulados en la demo. Sin pasarela real ni datos de tarjeta. La pasarela (Wompi / PayU / Mercado Pago) se decide después.
