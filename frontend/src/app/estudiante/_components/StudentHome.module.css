@@ -1,0 +1,492 @@
+.page {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.companion {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: var(--space-5);
+  padding: var(--space-6);
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(to top, var(--color-noche), var(--color-piedra));
+  color: var(--color-niebla);
+  isolation: isolate;
+}
+
+/* La luz del alba sube desde abajo; con poca luz, se apaga sin desaparecer */
+.companion::before {
+  content: '';
+  position: absolute;
+  inset: auto -20% -60% -20%;
+  z-index: -1;
+  height: 120%;
+  background: radial-gradient(closest-side, rgb(232 182 90 / 34%), transparent);
+  transition: opacity var(--dur-celebracion) var(--ease-ascenso);
+}
+
+.companion[data-latent]::before {
+  opacity: 0.25;
+}
+
+.companionArt {
+  display: grid;
+  place-items: center;
+}
+
+.companionText {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-2);
+  max-width: var(--measure);
+}
+
+.companionText p {
+  color: color-mix(in srgb, var(--color-niebla) 86%, transparent);
+}
+
+.stage {
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.companionTitle {
+  font-size: var(--text-2xl);
+  font-weight: var(--weight-regular);
+  line-height: var(--leading-tight);
+}
+
+.mission {
+  box-shadow:
+    inset 3px 0 0 var(--color-latente),
+    var(--shadow-1);
+}
+
+.missionSteps {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: paso;
+}
+
+.missionStep {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--surface-sunken);
+  counter-increment: paso;
+  transition: background-color var(--dur-ui) var(--ease-ascenso);
+}
+
+.missionText::before {
+  content: counter(paso) '. ';
+  font-weight: var(--weight-semibold);
+}
+
+.missionStep[data-done] {
+  background: color-mix(in srgb, var(--color-alba) 18%, var(--surface-raised));
+}
+
+.moods {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.mood {
+  min-height: var(--control-height);
+  padding: 0 var(--space-5);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: var(--text-primary);
+  font: inherit;
+  font-weight: var(--weight-medium);
+  cursor: pointer;
+  transition:
+    background-color var(--dur-micro) var(--ease-ascenso),
+    border-color var(--dur-micro) var(--ease-ascenso);
+}
+
+.mood:hover {
+  border-color: var(--text-secondary);
+}
+
+.mood:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.mood[aria-pressed='true'] {
+  border-color: var(--color-alba);
+  background: color-mix(in srgb, var(--color-alba) 22%, transparent);
+}
+
+.reply {
+  max-width: var(--measure);
+  animation: rise var(--dur-vista) var(--ease-ascenso);
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr));
+  gap: var(--space-6);
+  align-items: start;
+}
+
+.streak {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+}
+
+.streakValue {
+  font-family: var(--font-display);
+  font-size: var(--text-3xl);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.streakLabel {
+  color: var(--text-secondary);
+}
+
+.week {
+  display: flex;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.day {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-full);
+  color: var(--text-secondary);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+}
+
+.day[data-done] {
+  border-color: transparent;
+  background: var(--color-alba);
+  color: var(--color-noche);
+}
+
+.goal {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.goalLabel,
+.hint {
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+}
+
+.cycle {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cycleStep {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: var(--space-2);
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+  text-align: center;
+}
+
+.cycleStep:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: 7px;
+  left: calc(50% + 12px);
+  width: calc(100% - 16px);
+  height: 2px;
+  background: var(--border-strong);
+}
+
+.cycleStep[data-state='hecho']::after {
+  background: var(--color-alba);
+}
+
+.cycleDot {
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--border-strong);
+  border-radius: var(--radius-full);
+  background: var(--surface-raised);
+}
+
+.cycleStep[data-state='hecho'] .cycleDot {
+  border-color: var(--color-alba);
+  background: var(--color-alba);
+}
+
+.cycleStep[data-state='ahora'] {
+  color: var(--text-primary);
+  font-weight: var(--weight-semibold);
+}
+
+.cycleStep[data-state='ahora'] .cycleDot {
+  border-color: var(--color-alba);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-alba) 30%, transparent);
+}
+
+.fresh {
+  box-shadow:
+    inset 3px 0 0 var(--color-alba),
+    var(--shadow-1);
+  animation: rise var(--dur-vista) var(--ease-ascenso);
+}
+
+.gradeToday {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.gradeList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gradeList li {
+  display: grid;
+  min-width: 7rem;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--surface-sunken);
+}
+
+.gradeList span {
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+}
+
+.gradeList strong {
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  font-weight: var(--weight-regular);
+}
+
+.gradeAverage strong {
+  font-variant-numeric: tabular-nums;
+}
+
+.quote {
+  max-width: var(--measure);
+  margin: 0;
+  padding-left: var(--space-4);
+  border-left: 3px solid var(--border-strong);
+  color: var(--text-secondary);
+  font-style: italic;
+}
+
+.subjects {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.subject {
+  display: grid;
+  grid-template-columns: 8rem 1fr 3.5rem;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.subjectName {
+  font-weight: var(--weight-medium);
+}
+
+.bar {
+  height: 8px;
+  overflow: hidden;
+  border-radius: var(--radius-full);
+  background: var(--surface-sunken);
+}
+
+.fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(to right, var(--color-latente), var(--color-alba));
+  transition: inline-size var(--dur-celebracion) var(--ease-ascenso);
+}
+
+.subjectValue {
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.link {
+  color: var(--accent-text);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+}
+
+.link:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* Celebración: velo de noche, rayos de luz que suben */
+.celebration {
+  position: fixed;
+  z-index: 50;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: var(--space-5);
+  background: color-mix(in srgb, var(--color-noche) 88%, transparent);
+  animation: fade var(--dur-vista) var(--ease-ascenso);
+}
+
+.rays {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.rays span {
+  position: absolute;
+  bottom: -10%;
+  left: calc(4% + var(--i) * 7%);
+  width: 2px;
+  height: 40%;
+  border-radius: var(--radius-full);
+  background: linear-gradient(to top, transparent, var(--color-alba));
+  opacity: 0;
+  animation: ascend 2.6s var(--ease-ascenso) calc(var(--i) * 120ms) infinite;
+}
+
+.celebrationCard {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: var(--space-3);
+  max-width: 26rem;
+  padding: var(--space-7) var(--space-6) var(--space-6);
+  border-radius: var(--radius-lg);
+  background:
+    radial-gradient(120% 80% at 50% 10%, rgb(232 182 90 / 22%), transparent 60%),
+    var(--color-piedra);
+  color: var(--color-niebla);
+  text-align: center;
+  animation: rise var(--dur-celebracion) var(--ease-ascenso);
+}
+
+.celebrationKicker {
+  color: var(--color-alba);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.celebrationTitle {
+  font-size: var(--text-3xl);
+  font-weight: var(--weight-regular);
+  line-height: var(--leading-tight);
+}
+
+.celebrationText {
+  margin-bottom: var(--space-3);
+  color: color-mix(in srgb, var(--color-niebla) 86%, transparent);
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes ascend {
+  0% {
+    opacity: 0;
+    transform: translateY(0);
+  }
+  30% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-120%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reply,
+  .fresh,
+  .celebration,
+  .celebrationCard {
+    animation: none;
+  }
+
+  .rays {
+    display: none;
+  }
+
+  .fill {
+    transition: none;
+  }
+}
+
+@media (max-width: 30rem) {
+  .companion {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    padding: var(--space-5);
+    text-align: center;
+  }
+
+  .companionText {
+    justify-items: center;
+  }
+
+  .subject {
+    grid-template-columns: 1fr 3rem;
+  }
+
+  .bar {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+}

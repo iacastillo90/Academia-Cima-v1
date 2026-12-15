@@ -25,8 +25,8 @@
   --color-piano: #efe6d2;
   --color-piano-contra: #1c1a1f;
   --color-canto: #e8b65a;
-  --color-guitarra: #a0673a;
-  --color-bateria: #b5652e;
+  --color-guitarra: #8c6a3f;
+  --color-bateria: #b8502a;
 
   /* Roles semánticos: modo claro */
   --surface-base: var(--color-niebla);

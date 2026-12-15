@@ -1,5 +1,8 @@
-import { Greeting } from '@/components/organisms/Greeting/Greeting';
+import type { Metadata } from 'next';
+import { StudentHome } from './_components/StudentHome';
+
+export const metadata: Metadata = { title: 'Inicio · Academia CIMA' };
 
 export default function EstudianteHome() {
-  return <Greeting lead="Tu compañero y tu ruta llegan en H3." />;
+  return <StudentHome />;
 }

@@ -1,5 +1,8 @@
-import { Greeting } from '@/components/organisms/Greeting/Greeting';
+import type { Metadata } from 'next';
+import { AdminHome } from './_components/AdminHome';
 
-export default function AdminHome() {
-  return <Greeting lead="Los indicadores de la academia llegan en H4." />;
+export const metadata: Metadata = { title: 'Academia · Academia CIMA' };
+
+export default function AdminPage() {
+  return <AdminHome />;
 }

@@ -68,7 +68,7 @@ Son valores de partida. En H0 los vuelcas a tokens y los presentas para aprobaci
 | `--musgo` | `#5E7A5A` | Éxito, crecimiento |
 | `--latente` | `#9A93A8` | Estado latente del avatar (pierde brillo, no muere) |
 
-Acento por instrumento (identidad propia, sutil): **Piano** marfil/ébano · **Canto** alba · **Guitarra** madera `#A0673A` · **Batería** cobre `#B5652E`.
+Acento por instrumento (identidad propia, sutil): **Piano** marfil/ébano · **Canto** alba · **Guitarra** madera `#8C6A3F` · **Batería** cobre `#B8502A`.
 Error: usar `--brasa` oscurecida con texto claro; nunca rojo alarma en pantallas de estudiantes.
 
 ### Tipografía

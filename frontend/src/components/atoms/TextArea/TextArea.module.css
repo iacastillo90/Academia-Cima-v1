@@ -1,0 +1,27 @@
+.area {
+  width: 100%;
+  min-height: calc(var(--control-height) * 2);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface-raised);
+  color: var(--text-primary);
+  font: inherit;
+  line-height: var(--leading-text);
+  resize: vertical;
+  transition: border-color var(--dur-micro) var(--ease-ascenso);
+}
+
+.area::placeholder {
+  color: var(--text-secondary);
+}
+
+.area:hover {
+  border-color: var(--text-secondary);
+}
+
+.area:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+  border-color: var(--focus-ring);
+}

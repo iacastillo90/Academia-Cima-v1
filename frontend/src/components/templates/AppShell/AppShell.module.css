@@ -137,3 +137,25 @@
     margin-left: auto;
   }
 }
+
+@media print {
+  .header,
+  .skip {
+    display: none;
+  }
+
+  .main {
+    padding: 0;
+  }
+}
+
+@media print {
+  .header,
+  .skip {
+    display: none;
+  }
+
+  .main {
+    padding: 0;
+  }
+}
