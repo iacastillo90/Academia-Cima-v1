@@ -73,7 +73,11 @@ Fase actual: **demo** para presentar al cliente. Moneda: pesos colombianos (COP)
 ## 4. Stack y estructura
 
 - **Backend**: Python 3.12, FastAPI, SQLAlchemy 2, Alembic, Pydantic v2. SQLite en la demo, Postgres después. Auth JWT con roles `admin | profesor | estudiante`.
-- **Frontend**: SvelteKit + TypeScript, mobile-first, responsive real (nada se corta en el celular).
+- **Frontend**: Next.js (App Router) + React + TypeScript, mobile-first, responsive real (nada se corta en el celular). Ver D-013.
+  - FastAPI es el **único** backend. Nada de lógica de negocio en API routes, Server Actions ni route handlers de Next: el frontend solo consume la API.
+  - Componentes 3D (React Three Fiber + drei) y Rive solo en cliente: `next/dynamic` con `ssr: false`, y siempre con su versión de respaldo (póster estático o SVG).
+  - Organización atómica (`atoms/`, `molecules/`, `organisms/`, `templates/`) sin sobre-fragmentar: un componente se divide solo cuando la parte se reutiliza.
+  - Si se usa shadcn/ui u otra librería base, se reestiliza por completo con los tokens de `cima-design`; nada puede verse con su estilo por defecto.
 - **IA**: un wrapper con proveedor intercambiable por `LLM_PROVIDER` (`groq | gemini | deepseek | qwen | mock`). El modo `mock` debe funcionar sin API key para que la demo nunca falle.
 - **Texto a voz**: Web Speech API en el navegador.
 - **Pagos**: simulados en la demo. Sin pasarela real ni datos de tarjeta. La pasarela (Wompi / PayU / Mercado Pago) se decide después.
@@ -90,12 +94,14 @@ Fase actual: **demo** para presentar al cliente. Moneda: pesos colombianos (COP)
   tests/
 /frontend
   src/
-    lib/
-      components/
-      stores/   # incluye avatar
-      design/   # tokens
-    routes/
-      (public)/ (profesor)/ (estudiante)/ (admin)/
+    app/                # App Router: un grupo por rol, con su prefijo de URL dentro
+      (public)/ (profesor)/profesor/ (estudiante)/estudiante/ (admin)/admin/
+    components/
+      atoms/ molecules/ organisms/ templates/
+    experience/         # 3D (R3F), Rive, GSAP: solo cliente, con respaldo
+    design/             # tokens
+    stores/             # Zustand, incluye avatar
+    lib/api/            # cliente y tipos generados desde openapi.json
 AGENTS.md
 ```
 
@@ -109,7 +115,7 @@ Ajusta la estructura si hay una razón, pero propónla antes.
 - Crece con asistencia, tareas entregadas y práctica: `brotando → floreciendo → radiante`.
 - `latente` **no** es el último paso: es un estado de pérdida de brillo al que se puede caer desde cualquier nivel si baja el ritmo.
 - Se restaura con una **misión breve**. Nunca muere ni castiga: gracia en vez de castigo.
-- Implementación: store reactivo en Svelte. El backend calcula la energía; el frontend solo la refleja con animación (SVG, Lottie o Threlte, ligero en celular).
+- Implementación: store con Zustand (`frontend/src/stores/avatar.ts`). El backend calcula la energía; el frontend solo la refleja con animación (Rive, cargado solo en cliente, con SVG estático de respaldo; ligero en celular).
 - Respeta `prefers-reduced-motion`.
 
 ## 6. Reportes con IA
@@ -125,7 +131,7 @@ Ajusta la estructura si hay una razón, pero propónla antes.
 - Evitar: degradados morados genéricos, rejillas de tarjetas idénticas, emojis decorativos, sombras pesadas, textos de relleno, iconografía de plantilla.
 - Concepto **Sinaí / nubes**, con sutileza: luz, niebla, altura, ascenso por niveles. Sin iconografía religiosa literal salvo que el cliente lo pida.
 - La portada puede llevar video en bucle o animación ligera, siempre con imagen de respaldo y `prefers-reduced-motion`.
-- Una sola identidad del login a los paneles. Los tokens (color, tipografía, espaciado, radios) viven en `frontend/src/lib/design` y no se escriben valores sueltos en componentes.
+- Una sola identidad del login a los paneles. Los tokens (color, tipografía, espaciado, radios) viven en `frontend/src/design` y no se escriben valores sueltos en componentes.
 - Celebrar logros. El feedback corrige sin aplastar.
 - Accesibilidad WCAG AA: contraste, foco visible, navegación por teclado, etiquetas.
 - Las referencias de marcas externas son internas. Ningún nombre o logo de terceros en la interfaz.
@@ -134,7 +140,7 @@ Ajusta la estructura si hay una razón, pero propónla antes.
 ## 8. Calidad
 
 - Backend: `ruff` + `pytest`. Tests al menos para métricas, permisos por rol y estados del avatar.
-- Frontend: `svelte-check` + `eslint` + `prettier`. Revisa cada pantalla en 375 px y en escritorio.
+- Frontend: `tsc --noEmit` + `eslint` + `prettier`. Revisa cada pantalla en 375 px y en escritorio.
 - Antes de entregar, todo pasa en local. Si algo falla, dilo; no lo escondas.
 - Los permisos se validan en el backend, no solo ocultando botones.
 
@@ -145,7 +151,7 @@ Ajusta la estructura si hay una razón, pero propónla antes.
 | H0 | Sistema de diseño y skill `cima-design` (ver `UX.md` §8) |
 | H1 | Auth y roles (login admin / profesor / estudiante) |
 | H2 | Academia: CRUD alumnos, clases, inscripción + seed |
-| H3 | Avatar Svelte: store reactivo, 4 estados, animación |
+| H3 | Avatar: store con Zustand, 4 estados, animación Rive |
 | H4 | Reportes: `/metrics` en Python + wrapper LLM + flujo de aprobación |
 | H5 | Portada pública + pagos simulados |
 | H6 | Pulido UX: concepto Sinaí/nubes, experiencia de llegada |

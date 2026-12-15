@@ -40,12 +40,12 @@ Estas dependencias ya están aprobadas; no necesitas justificarlas una por una. 
 
 | Herramienta | Paquete | Para qué | Dónde se usa | Dónde NO |
 |---|---|---|---|---|
-| **Threlte** (Three.js para Svelte) | `three`, `@threlte/core`, `@threlte/extras` | Escenas 3D interactivas (modelos de Blender) | Hero de la portada, pantalla de subida de nivel | Paneles de profesor y admin |
-| **Rive** | `@rive-app/canvas` | Animación vectorial con máquina de estados | **Avatar compañero**, celebraciones, ilustraciones vivas | Nada que sea solo decorativo y estático |
-| **GSAP + ScrollTrigger** | `gsap` | Coreografía de scroll y secuencias | Portada pública, onboarding | Interacciones simples (usa Svelte) |
+| **React Three Fiber + drei** (Three.js para React) | `three`, `@react-three/fiber`, `@react-three/drei` | Escenas 3D interactivas (modelos de Blender) | Hero de la portada, pantalla de subida de nivel | Paneles de profesor y admin |
+| **Rive** | `@rive-app/react-canvas` | Animación vectorial con máquina de estados | **Avatar compañero**, celebraciones, ilustraciones vivas | Nada que sea solo decorativo y estático |
+| **GSAP + ScrollTrigger** | `gsap`, `@gsap/react` | Coreografía de scroll y secuencias | Portada pública, onboarding | Interacciones simples (usa Motion) |
 | **Lenis** | `lenis` | Scroll suave | Solo en la portada pública | Dentro de la plataforma (afecta la usabilidad) |
-| **Svelte motion** | nativo (`svelte/motion`, `svelte/transition`) | Microinteracciones | Botones, check-in, calificación, toasts, listas | — |
-| **Spline** (opcional) | `@splinetool/runtime` | Prototipar 3D rápido sin código | Solo si se aprueba para un prototipo puntual | Producción final (preferir Threlte) |
+| **Motion** | `motion` | Microinteracciones | Botones, check-in, calificación, toasts, listas | — |
+| **Spline** (opcional) | `@splinetool/runtime` | Prototipar 3D rápido sin código | Solo si se aprueba para un prototipo puntual | Producción final (preferir React Three Fiber) |
 | **glTF Transform** | `@gltf-transform/cli` (dev) | Comprimir modelos (Draco / meshopt, texturas WebP/KTX2) | Pipeline de assets 3D | — |
 
 Instálalas solo cuando el hito las necesite, no todas en H0.
@@ -98,13 +98,13 @@ Radios generosos pero no infantiles (12–20 px). Sombras suaves y cálidas, te�
 
 | Momento | Experiencia | Herramienta |
 |---|---|---|
-| Llegada a la portada | Escena 3D del monte entre nubes; la niebla se abre al hacer scroll y aparecen los 4 instrumentos | Threlte + GSAP + Lenis |
-| Elegir instrumento | Cada instrumento reacciona al cursor/toque (gira, resuena, cambia la luz de la escena) | Threlte |
+| Llegada a la portada | Escena 3D del monte entre nubes; la niebla se abre al hacer scroll y aparecen los 4 instrumentos | React Three Fiber + GSAP + Lenis |
+| Elegir instrumento | Cada instrumento reacciona al cursor/toque (gira, resuena, cambia la luz de la escena) | React Three Fiber |
 | Ruta de 9 niveles | El ascenso por el monte explicado en segundos, con scroll | GSAP |
 | Check-in del estudiante | "¿Cómo llegas hoy?" con respuesta visual inmediata del avatar | Rive |
 | Avatar compañero | `brotando → floreciendo → radiante`; `latente` desde cualquier estado; se restaura con una misión | Rive (máquina de estados) |
-| Subir de nivel | Pantalla de celebración: luz que asciende, el avatar brilla | Threlte o Rive |
-| Login | Primer contacto con la marca, misma identidad que la plataforma | Svelte motion + niebla CSS/WebGL ligera |
+| Subir de nivel | Pantalla de celebración: luz que asciende, el avatar brilla | React Three Fiber o Rive |
+| Login | Primer contacto con la marca, misma identidad que la plataforma | Motion + niebla CSS/WebGL ligera |
 
 Todo lo demás: limpio, rápido, sin espectáculo.
 
@@ -135,7 +135,7 @@ Ejecútala en la rama `agent/h0-design-system` (ver `ORCHESTRATION.md`). Al term
      SKILL.md
      references/
        tokens.md          # sección 4, como tabla y como CSS
-       motion.md          # sección 5 + ejemplos de código Svelte/GSAP
+       motion.md          # sección 5 + ejemplos de código React (Motion) y GSAP
        concept-sinai.md   # sección 1 y 6: cómo se traduce la metáfora en pantalla
        components.md      # botón, input, tarjeta de estudiante, fila de calificación, toast, badge de nivel, avatar
        voice.md           # tono de los textos: cálido, cercano, español de Colombia, ejemplos buenos y malos
@@ -144,7 +144,7 @@ Ejecútala en la rama `agent/h0-design-system` (ver `ORCHESTRATION.md`). Al term
        avatar.md          # estados, inputs de la máquina de Rive, reglas de energía
    ```
    El `SKILL.md` lleva un frontmatter con `name: cima-design` y una `description` que diga cuándo usarla (cualquier tarea de UI, animación, texto de interfaz o assets de CIMA). El cuerpo: resumen en menos de 100 líneas y qué archivo de `references/` leer según la tarea. No dupliques todo el contenido en el SKILL.md.
-3. **Vuelca los tokens a código**: `frontend/src/lib/design/tokens.css` (variables CSS, modo claro y oscuro) y `tokens.ts` si hace falta en JS. Ningún componente usa valores sueltos.
+3. **Vuelca los tokens a código**: `frontend/src/design/tokens.css` (variables CSS, modo claro y oscuro) y `tokens.ts` si hace falta en JS. Ningún componente usa valores sueltos.
 4. **Crea `design/`** en la raíz:
    ```
    design/

@@ -52,8 +52,8 @@ El mayor riesgo de conflicto está en los archivos compartidos. Cada zona tiene 
 | `backend/app/models/`, `backend/alembic/` (migraciones) | **Orquestador** (o un único subagente designado por hito) | Las migraciones se crean de una en una, en serie. Nunca dos agentes generan migraciones en paralelo |
 | `backend/app/schemas/` + contrato de API (`openapi.json`) | Orquestador | Se define **antes** de repartir el trabajo (§4) |
 | `backend/app/api/<dominio>/`, `services/<dominio>/` | Subagente backend del dominio | Un dominio por agente: `auth`, `academia`, `calificaciones`, `diario`, `metrics`, `ai`, `pagos` |
-| `frontend/src/routes/(<rol>)/` | Subagente frontend del rol | Un rol por agente: `public`, `profesor`, `estudiante`, `admin` |
-| `frontend/src/lib/design/`, `lib/components/` base | Subagente de diseño | Los demás **usan** componentes; si falta uno, lo piden, no lo crean en paralelo |
+| `frontend/src/app/(<rol>)/` | Subagente frontend del rol | Un rol por agente: `public`, `profesor`, `estudiante`, `admin` |
+| `frontend/src/design/`, `src/components/` (átomos a plantillas), `src/experience/` | Subagente de diseño | Los demás **usan** componentes; si falta uno, lo piden, no lo crean en paralelo |
 | `frontend/src/lib/api/` (cliente y tipos generados) | Orquestador | Se regenera desde `openapi.json` |
 | `package.json`, lockfiles, `pyproject.toml` | **Orquestador** | Los subagentes piden dependencias; el orquestador las agrega en un commit propio en `integracion` |
 | `backend/seed.py` | Subagente de datos | Coordinado con DEMO.md |
@@ -82,7 +82,7 @@ Así backend y frontend trabajan en paralelo sin esperarse ni discutir la forma 
 |---|---|---|
 | **Backend <dominio>** | Endpoints, servicios, tests del dominio | Migraciones (salvo que sea el designado), dependencias, frontend |
 | **Frontend <rol>** | Pantallas del rol con tokens y componentes existentes | Tokens, componentes base, cliente de API |
-| **Diseño / motion** | Skill `cima-design`, tokens, componentes base, `/styleguide`, Rive, Threlte, GSAP | Lógica de negocio |
+| **Diseño / motion** | Skill `cima-design`, tokens, componentes base, `/styleguide`, Rive, React Three Fiber, GSAP | Lógica de negocio |
 | **Datos / seed** | `seed.py`, escenarios de DEMO.md, script de reset | Modelos |
 | **IA** | Wrapper LLM, prompts, modo mock, flujo de aprobación de reportes | Cálculo de métricas (eso es de `metrics`) |
 | **Revisor (QA)** | Revisa cada rama antes del merge: tests, checklist de UX.md §10, permisos, contrato | Escribir la funcionalidad que revisa |
@@ -135,7 +135,7 @@ Archivo `.orchestration/board.md`, mantenido por el orquestador:
 ```markdown
 | Tarea | Agente | Rama | Zona | Estado | Bloqueado por |
 |---|---|---|---|---|---|
-| Clase de hoy UI | frontend-profesor | agent/h2-front-clase-hoy | routes/(profesor) | en curso | — |
+| Clase de hoy UI | frontend-profesor | agent/h2-front-clase-hoy | app/(profesor) | en curso | — |
 ```
 
 Estados: `pendiente · en curso · en revisión · en integracion · bloqueado`.
