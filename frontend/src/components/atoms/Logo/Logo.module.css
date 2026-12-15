@@ -1,0 +1,65 @@
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  color: inherit;
+}
+
+.mark {
+  flex: none;
+  overflow: visible;
+}
+
+.ridge {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.trail {
+  fill: none;
+  stroke: var(--color-alba);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-dasharray: 1 1;
+}
+
+.fog {
+  fill: none;
+  stroke: var(--color-cielo);
+  stroke-width: 2;
+  stroke-linecap: round;
+  opacity: 0.7;
+}
+
+.light {
+  fill: var(--color-alba);
+}
+
+.halo {
+  fill: var(--color-alba);
+  opacity: 0.22;
+}
+
+.words {
+  display: grid;
+  line-height: 1;
+  gap: var(--space-1);
+}
+
+.name {
+  font-family: var(--font-display);
+  font-size: 1.5em;
+  font-weight: var(--weight-medium);
+  font-variation-settings: 'opsz' 72;
+  letter-spacing: 0.08em;
+}
+
+.tagline {
+  font-size: 0.72em;
+  font-weight: var(--weight-medium);
+  letter-spacing: 0.02em;
+  opacity: 0.8;
+}

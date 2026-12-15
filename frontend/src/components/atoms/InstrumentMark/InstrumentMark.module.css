@@ -1,0 +1,47 @@
+.mark {
+  --accent-light: var(--color-alba);
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  transition:
+    stroke var(--dur-ui) var(--ease-ascenso),
+    transform var(--dur-vista) var(--ease-ascenso),
+    filter var(--dur-vista) var(--ease-ascenso);
+}
+
+.mark[data-instrument='piano'] {
+  --accent-light: var(--color-piano);
+}
+.mark[data-instrument='canto'] {
+  --accent-light: var(--color-canto);
+}
+.mark[data-instrument='guitarra'] {
+  --accent-light: var(--color-guitarra);
+}
+.mark[data-instrument='bateria'] {
+  --accent-light: var(--color-bateria);
+}
+
+.soft {
+  opacity: 0.45;
+}
+
+/* Reacciona al cursor o al foco de su contenedor: la luz sube */
+:global([data-instrument-card]:hover) .mark,
+:global([data-instrument-card]:focus-within) .mark {
+  stroke: var(--accent-light);
+  transform: translateY(-4px);
+  filter: drop-shadow(0 0 6px var(--accent-light));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mark {
+    transition: none;
+  }
+  :global([data-instrument-card]:hover) .mark,
+  :global([data-instrument-card]:focus-within) .mark {
+    transform: none;
+  }
+}
