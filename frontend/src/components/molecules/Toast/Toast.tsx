@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { announce } from '@/lib/announce';
 import styles from './Toast.module.css';
 
@@ -17,10 +17,15 @@ export function Toast({ message, onClose, duration = 4000 }: ToastProps) {
     announce(message);
   }, [message]);
 
+  // El temporizador no se reinicia si el padre pasa un onClose nuevo en cada render.
+  const close = useRef(onClose);
   useEffect(() => {
-    const timer = window.setTimeout(onClose, duration);
+    close.current = onClose;
+  }, [onClose]);
+  useEffect(() => {
+    const timer = window.setTimeout(() => close.current(), duration);
     return () => window.clearTimeout(timer);
-  }, [onClose, duration]);
+  }, [message, duration]);
 
   return (
     <div className={styles.toast}>
