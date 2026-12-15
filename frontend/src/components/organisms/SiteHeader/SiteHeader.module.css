@@ -1,0 +1,265 @@
+/*
+ * Encabezado de la academia. En la portada es fijo y transparente sobre la escena, y se
+ * vuelve noche sólida al bajar. En los paneles es el mismo, siempre sólido y sin efectos
+ * (cima-design, "dos mundos"): arriba de todo y encima del menú lateral.
+ */
+.header {
+  --header-text: var(--color-niebla);
+  --header-muted: rgb(244 241 236 / 72%);
+  --header-line: rgb(244 241 236 / 12%);
+
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 40;
+  color: var(--header-text);
+  transition:
+    background-color var(--dur-ui) var(--ease-ascenso),
+    box-shadow var(--dur-ui) var(--ease-ascenso);
+}
+
+.header[data-solid] {
+  background: color-mix(in srgb, var(--color-noche) 92%, transparent);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 1px 0 color-mix(in srgb, var(--color-alba) 22%, transparent);
+}
+
+/* Dentro de la plataforma: pegado arriba, sólido y sin vidrio */
+.header[data-mode='panel'] {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: var(--header-bg, var(--color-noche));
+  backdrop-filter: none;
+  box-shadow: 0 1px 0 var(--header-line);
+  transition: none;
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: var(--space-3) var(--space-5);
+}
+
+.header[data-mode='panel'] .inner {
+  max-width: none;
+  height: var(--header-height, 4rem);
+  padding: 0 var(--space-4) 0 var(--space-5);
+}
+
+.logoLink {
+  flex: none;
+  color: inherit;
+  text-decoration: none;
+  border-radius: var(--radius-sm);
+}
+
+.nav {
+  margin-left: auto;
+}
+
+.links {
+  display: none;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.end {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.link,
+.enter,
+.dropdownLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--control-height);
+  padding: 0 var(--space-3);
+  color: var(--header-text);
+  font-weight: var(--weight-medium);
+  text-decoration: none;
+  border-radius: var(--radius-sm);
+}
+
+.header[data-mode='panel'] .link {
+  color: var(--header-muted);
+  font-size: var(--text-sm);
+}
+
+.link:hover {
+  color: var(--header-text);
+  text-decoration: underline;
+  text-decoration-color: var(--color-alba);
+  text-underline-offset: 6px;
+}
+
+.enter {
+  margin-left: var(--space-2);
+  padding: 0 var(--space-4);
+  border: 1px solid color-mix(in srgb, var(--color-alba) 55%, transparent);
+  border-radius: var(--radius-full);
+  font-weight: var(--weight-semibold);
+  white-space: nowrap;
+  transition: background-color var(--dur-ui) var(--ease-ascenso);
+}
+
+.enter:hover {
+  background: color-mix(in srgb, var(--color-alba) 16%, transparent);
+}
+
+/* Quien tiene la sesión y cómo salir (paneles) */
+.user {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.initials {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: var(--radius-full);
+  background: var(--color-alba);
+  color: var(--color-noche);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+}
+
+.who {
+  display: none;
+  line-height: var(--leading-tight);
+}
+
+.userName {
+  max-width: 12rem;
+  overflow: hidden;
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.role {
+  color: var(--header-muted);
+  font-size: var(--text-xs);
+}
+
+.logout {
+  display: none;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--control-height-sm);
+  margin-left: var(--space-2);
+  padding: 0 var(--space-3);
+  border: 1px solid var(--header-line);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--header-muted);
+  font: inherit;
+  font-size: var(--text-sm);
+  cursor: pointer;
+}
+
+.logout:hover {
+  border-color: rgb(244 241 236 / 32%);
+  color: var(--header-text);
+}
+
+.link:focus-visible,
+.enter:focus-visible,
+.dropdownLink:focus-visible,
+.logoLink:focus-visible,
+.logout:focus-visible,
+.menuButton:focus-visible {
+  outline: 2px solid var(--color-alba);
+  outline-offset: 2px;
+}
+
+.menuButton {
+  display: inline-grid;
+  place-items: center;
+  width: var(--control-height);
+  height: var(--control-height);
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.menuButton:hover {
+  background: rgb(244 241 236 / 8%);
+}
+
+.dropdown {
+  padding: 0 var(--space-5) var(--space-4);
+}
+
+.dropdown[hidden] {
+  display: none;
+}
+
+.dropdownLinks {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid color-mix(in srgb, var(--color-niebla) 18%, transparent);
+}
+
+.dropdownLink {
+  width: 100%;
+  font-size: var(--text-lg);
+}
+
+@media (max-width: 29.99rem) {
+  .long {
+    display: none;
+  }
+}
+
+/* Portada: los enlaces aparecen desde tableta */
+@media (min-width: 56rem) {
+  .header[data-mode='portada'] .links {
+    display: flex;
+  }
+  .header[data-mode='portada'] .menuButton,
+  .dropdown {
+    display: none;
+  }
+}
+
+/* Paneles: desde donde aparece el menú lateral, el mismo encabezado de la portada */
+@media (min-width: 60rem) {
+  .header[data-mode='panel'] .links {
+    display: flex;
+  }
+  .header[data-mode='panel'] .menuButton {
+    display: none;
+  }
+  .header[data-mode='panel'] .end {
+    margin-left: var(--space-3);
+    padding-left: var(--space-4);
+    border-left: 1px solid var(--header-line);
+  }
+  .who,
+  .logout {
+    display: inline-grid;
+  }
+  .logout {
+    display: inline-flex;
+  }
+}
+
+@media print {
+  .header {
+    display: none;
+  }
+}
