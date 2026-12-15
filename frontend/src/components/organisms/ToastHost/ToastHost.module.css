@@ -2,7 +2,7 @@
   position: fixed;
   z-index: 40;
   right: 0;
-  bottom: var(--space-5);
+  bottom: calc(var(--space-5) + var(--sim-offset, 0px));
   left: 0;
   display: flex;
   justify-content: center;

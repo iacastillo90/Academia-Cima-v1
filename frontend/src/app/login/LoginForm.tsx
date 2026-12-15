@@ -85,6 +85,7 @@ export function LoginForm() {
           type="email"
           name="email"
           autoComplete="username"
+          data-sim="login-correo"
           value={email}
           onChange={(e) => {
             setEmail(e.target.value);
@@ -97,6 +98,7 @@ export function LoginForm() {
           type="password"
           name="password"
           autoComplete="current-password"
+          data-sim="login-clave"
           value={password}
           onChange={(e) => {
             setPassword(e.target.value);
@@ -109,7 +111,7 @@ export function LoginForm() {
           }
           required
         />
-        <Button type="submit" loading={loading}>
+        <Button type="submit" loading={loading} data-sim="login-entrar">
           Entrar
         </Button>
       </form>
