@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import type { ReactNode } from 'react';
+import { LogoMark } from '@/components/atoms/Logo/Logo';
 import styles from './AppShell.module.css';
 
 export interface NavItem {
@@ -30,7 +31,7 @@ export function AppShell({ nav, userName, roleLabel, onLogout, children }: AppSh
       <header className={styles.header}>
         <div className={styles.bar}>
           <Link href={home} className={styles.brand}>
-            <span className={styles.light} aria-hidden="true" />
+            <LogoMark size={28} />
             CIMA
           </Link>
           <div className={styles.user}>

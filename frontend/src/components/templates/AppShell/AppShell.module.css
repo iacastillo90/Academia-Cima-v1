@@ -48,13 +48,6 @@
 }
 
 /* La firma: una luz que sube */
-.light {
-  width: 3px;
-  height: 1.1em;
-  border-radius: var(--radius-full);
-  background: linear-gradient(to top, var(--color-latente), var(--color-alba));
-}
-
 .user {
   display: grid;
   margin-left: auto;

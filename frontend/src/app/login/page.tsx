@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { Logo } from '@/components/atoms/Logo/Logo';
 import { FogBackdrop } from '@/components/organisms/FogBackdrop/FogBackdrop';
 import { LoginForm } from './LoginForm';
 import styles from './login.module.css';
@@ -13,8 +14,8 @@ export default function LoginPage() {
     <FogBackdrop className={styles.page}>
       <div className={styles.layout}>
         <div className={styles.intro}>
-          <Link href="/" className={styles.brand}>
-            Academia CIMA
+          <Link href="/" className={styles.brand} aria-label="Academia CIMA, ir a la portada">
+            <Logo size={40} />
           </Link>
           <h1 className={styles.title}>Qué bueno verte de nuevo</h1>
           <p className={styles.lead}>
