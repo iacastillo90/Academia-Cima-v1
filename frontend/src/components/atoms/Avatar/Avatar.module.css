@@ -10,6 +10,15 @@
   opacity: 0.18;
 }
 
+/* La luz vuelve despacio (D-016): al salir de latente, el color sube en vez de saltar */
+.halo,
+.petal,
+.core {
+  transition:
+    fill var(--dur-celebracion) var(--ease-ascenso),
+    opacity var(--dur-celebracion) var(--ease-ascenso);
+}
+
 .petal {
   fill: var(--avatar-leaf);
   opacity: 0.85;
@@ -53,5 +62,11 @@
 @media (prefers-reduced-motion: reduce) {
   .breath {
     animation: none;
+  }
+
+  .halo,
+  .petal,
+  .core {
+    transition: none;
   }
 }
