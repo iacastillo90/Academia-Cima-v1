@@ -1,0 +1,142 @@
+/*
+ * Tokens de Academia CIMA. Fuente de verdad: .claude/skills/cima-design/references/tokens.md
+ * Ningún componente usa valores sueltos: todo sale de aquí.
+ */
+
+:root {
+  /* Color base (D-010, en validación en H0) */
+  --color-niebla: #f4f1ec;
+  --color-piedra: #2b2a33;
+  --color-noche: #14131a;
+  --color-alba: #e8b65a;
+  --color-brasa: #c8643b;
+  --color-cielo: #b9cbd9;
+  --color-musgo: #5e7a5a;
+  --color-latente: #9a93a8;
+
+  /* Variantes para texto sobre fondo claro (AA ≥ 4,5:1 sobre niebla) */
+  --color-alba-tinta: #8a5a12;
+  --color-brasa-tinta: #9e4a2a;
+  --color-musgo-tinta: #4a6347;
+  --color-cielo-tinta: #5c6e7c;
+  --color-latente-tinta: #6b6478;
+
+  /* Acento por instrumento */
+  --color-piano: #efe6d2;
+  --color-piano-contra: #1c1a1f;
+  --color-canto: #e8b65a;
+  --color-guitarra: #a0673a;
+  --color-bateria: #b5652e;
+
+  /* Roles semánticos: modo claro */
+  --surface-base: var(--color-niebla);
+  --surface-raised: #fbf9f5;
+  --surface-sunken: #ebe6de;
+  --surface-inverse: var(--color-noche);
+  --text-primary: var(--color-piedra);
+  --text-secondary: #5a5863;
+  --text-inverse: var(--color-niebla);
+  --border-subtle: rgb(43 42 51 / 8%);
+  --border-strong: rgb(43 42 51 / 18%);
+  --focus-ring: var(--color-piedra);
+  --accent: var(--color-alba);
+  --accent-contrast: var(--color-noche);
+  --accent-text: var(--color-alba-tinta);
+  --success: var(--color-musgo-tinta);
+  --support: var(--color-brasa-tinta);
+  --latent: var(--color-latente-tinta);
+
+  /* Tipografía */
+  --font-display: 'Fraunces Variable', Georgia, serif;
+  --font-ui: 'Instrument Sans Variable', system-ui, sans-serif;
+  --text-xs: 0.8125rem;
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.5625rem;
+  --text-2xl: 1.9375rem;
+  --text-3xl: 2.4375rem;
+  --text-display: clamp(2.4375rem, 8vw, 3.8125rem);
+  --leading-text: 1.5;
+  --leading-tight: 1.15;
+  --measure: 68ch;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+
+  /* Espacio (múltiplos de 4) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+
+  /* Forma y profundidad */
+  --radius-sm: 12px;
+  --radius-md: 16px;
+  --radius-lg: 20px;
+  --radius-full: 999px;
+  --shadow-1: 0 1px 2px rgb(43 42 51 / 6%), 0 2px 8px rgb(43 42 51 / 4%);
+  --shadow-2: 0 2px 4px rgb(43 42 51 / 6%), 0 12px 32px rgb(43 42 51 / 10%);
+  --control-height: 44px;
+  --control-height-sm: 36px;
+
+  /* Movimiento */
+  --ease-ascenso: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-respiro: cubic-bezier(0.45, 0, 0.55, 1);
+  --dur-micro: 150ms;
+  --dur-ui: 250ms;
+  --dur-vista: 400ms;
+  --dur-celebracion: 1000ms;
+  --dur-respiro: 5s;
+}
+
+/* Modo oscuro: solo reasigna roles */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --surface-base: var(--color-noche);
+    --surface-raised: #1e1d26;
+    --surface-sunken: #0e0d12;
+    --surface-inverse: var(--color-niebla);
+    --text-primary: var(--color-niebla);
+    --text-secondary: #b3afbd;
+    --text-inverse: var(--color-noche);
+    --border-subtle: rgb(244 241 236 / 10%);
+    --border-strong: rgb(244 241 236 / 22%);
+    --focus-ring: var(--color-alba);
+    --accent-text: var(--color-alba);
+    --success: #9cbf96;
+    --support: #e08a63;
+    --latent: var(--color-latente);
+  }
+}
+
+:root[data-theme='dark'] {
+  --surface-base: var(--color-noche);
+  --surface-raised: #1e1d26;
+  --surface-sunken: #0e0d12;
+  --surface-inverse: var(--color-niebla);
+  --text-primary: var(--color-niebla);
+  --text-secondary: #b3afbd;
+  --text-inverse: var(--color-noche);
+  --border-subtle: rgb(244 241 236 / 10%);
+  --border-strong: rgb(244 241 236 / 22%);
+  --focus-ring: var(--color-alba);
+  --accent-text: var(--color-alba);
+  --success: #9cbf96;
+  --support: #e08a63;
+  --latent: var(--color-latente);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-micro: 0ms;
+    --dur-ui: 0ms;
+    --dur-vista: 0ms;
+    --dur-celebracion: 0ms;
+  }
+}
