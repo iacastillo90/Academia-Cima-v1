@@ -380,6 +380,13 @@ export function draftWeeklyReport(teacherId: TeacherId = 'laura'): WeeklyReport 
   };
 }
 
+/** La frase que ajusta coordinación en la simulación (DEMO.md escena 4, paso 4). */
+export const SIMULATED_EDIT = {
+  index: 2,
+  from: 'Recomendamos una llamada corta con su familia para',
+  to: 'Laura llamará a su familia esta semana para',
+};
+
 /* ---------- Pagos ---------- */
 
 export const MONTHLY_FEE: Record<Instrument, number> = {
