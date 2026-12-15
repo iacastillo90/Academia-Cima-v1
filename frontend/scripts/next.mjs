@@ -1,5 +1,5 @@
 /**
- * Arranca `next dev` o `next start` en el puerto de este worktree (ORCHESTRATION.md §7).
+ * Arranca `next dev` en el puerto de este worktree (ORCHESTRATION.md §7).
  *
  * Next no lee PORT desde .env, así que lo leemos aquí y lo pasamos con -p.
  * Orden: PORT de la terminal → PORT de frontend/.env → 3000.
