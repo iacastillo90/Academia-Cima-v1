@@ -33,7 +33,7 @@
 }
 
 .close:focus-visible {
-  outline-color: var(--color-alba);
+  outline-color: var(--text-inverse);
 }
 
 @keyframes enter {

@@ -24,7 +24,7 @@ Los acentos base no alcanzan 4,5:1 como texto sobre `niebla`. Para texto se usan
 | `--color-alba-tinta` | `#8A5A12` | 5,25:1 |
 | `--color-brasa-tinta` | `#9E4A2A` | 5,38:1 |
 | `--color-musgo-tinta` | `#4A6347` | 5,89:1 |
-| `--color-cielo-tinta` | `#5C6E7C` | 4,69:1 |
+| `--color-cielo-tinta` | `#566875` | 5,13:1 (4,65:1 sobre surface-sunken) |
 | `--color-latente-tinta` | `#6B6478` | 5,01:1 |
 
 Pares verificados: `piedra` sobre `niebla` 12,58:1 · `noche` sobre `alba` 9,90:1 (botón primario) · `niebla` sobre `noche` 16,38:1 · `alba` sobre `noche` 9,90:1.

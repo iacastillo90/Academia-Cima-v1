@@ -42,7 +42,7 @@ export function Logo({ variant = 'full', size = 40, className }: LogoProps) {
     <span className={[styles.logo, className].filter(Boolean).join(' ')}>
       <LogoMark size={size} />
       <span className={styles.words}>
-        <span className={styles.name}>CIMA</span>
+        <span className={styles.name}>CIMA</span>{' '}
         <span className={styles.tagline}>Academia de música</span>
       </span>
     </span>
