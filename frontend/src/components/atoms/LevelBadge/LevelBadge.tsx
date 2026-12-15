@@ -13,6 +13,7 @@ export function LevelBadge({ level, compact = false }: LevelBadgeProps) {
   return (
     <span
       className={[styles.badge, compact && styles.compact].filter(Boolean).join(' ')}
+      role="img"
       aria-label={`Nivel ${current} de ${TOTAL_LEVELS}`}
     >
       <span className={styles.label} aria-hidden="true">
