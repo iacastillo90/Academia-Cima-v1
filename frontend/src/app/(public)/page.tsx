@@ -1,11 +1,16 @@
 import Link from 'next/link';
-import { InstrumentMark } from '@/components/atoms/InstrumentMark/InstrumentMark';
+import { Icon } from '@/components/atoms/Icon/Icon';
 import { Logo } from '@/components/atoms/Logo/Logo';
 import { PlayDemoButton } from '@/components/molecules/PlayDemoButton/PlayDemoButton';
 import { FogBackdrop } from '@/components/organisms/FogBackdrop/FogBackdrop';
 import { HeroScene } from '@/experience/HeroScene';
-import { INSTRUMENTS, TESTIMONIALS } from '@/lib/demo/catalog';
+import { FACTS, FORMATS, TEAM, VALUES } from '@/lib/demo/academy';
+import { TESTIMONIALS } from '@/lib/demo/catalog';
+import { CONTACT } from '@/lib/demo/contact';
+import { ClassTabs } from './_components/ClassTabs';
+import { ContactForm } from './_components/ContactForm';
 import { RouteReveal } from './_components/RouteReveal';
+import { SiteHeader } from './_components/SiteHeader';
 import { TrialClass } from './_components/TrialClass';
 import styles from './portada.module.css';
 
@@ -17,16 +22,7 @@ export default function HomePage() {
       <a href="#instrumentos" className={styles.skip}>
         Saltar al contenido
       </a>
-      <header className={styles.header}>
-        <Link href="/" className={styles.logoLink} aria-label="CIMA Academia de música, inicio">
-          <Logo size={36} />
-        </Link>
-        <nav aria-label="Principal" className={styles.headerNav}>
-          <Link href="/login" className={styles.headerLink} data-sim="entrar">
-            Entrar a la plataforma
-          </Link>
-        </nav>
-      </header>
+      <SiteHeader />
 
       <main>
         <FogBackdrop className={styles.hero}>
@@ -53,30 +49,41 @@ export default function HomePage() {
           </section>
         </FogBackdrop>
 
-        <section id="instrumentos" className={styles.section} aria-labelledby="instrumentos-titulo">
+        <section className={styles.facts} aria-label="La academia en cifras">
+          <dl className={styles.factList}>
+            {FACTS.map((fact) => (
+              <div key={fact.label} className={styles.fact}>
+                <dt className={styles.factLabel}>{fact.label}</dt>
+                <dd className={styles.factValue}>{fact.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+
+        <section id="instrumentos" className={styles.section} aria-labelledby="clases-titulo">
           <div className={styles.sectionHead}>
-            <h2 id="instrumentos-titulo" className={styles.h2}>
-              Cuatro caminos, una misma cima
+            <h2 id="clases-titulo" className={styles.h2}>
+              Qué enseñamos
             </h2>
             <p className={styles.lead}>
-              Cada instrumento tiene su propio sonido y su propia ruta. Todos suben el mismo monte.
+              Cuatro instrumentos, cada uno con su temario y su profesor. Todos suben por la misma
+              ruta de nueve niveles.
             </p>
           </div>
-          <ul className={styles.instruments}>
-            {INSTRUMENTS.map((instrument) => (
-              <li
-                key={instrument.id}
-                className={styles.instrument}
-                data-instrument={instrument.id}
-                data-instrument-card
-                tabIndex={0}
-              >
-                <InstrumentMark instrument={instrument.id} />
-                <h3 className={styles.instrumentName}>{instrument.name}</h3>
-                <p className={styles.instrumentLine}>{instrument.line}</p>
-              </li>
-            ))}
-          </ul>
+          <ClassTabs />
+
+          <div className={styles.formats}>
+            <h3 className={styles.h3}>Cómo son las clases</h3>
+            <ul className={styles.formatList}>
+              {FORMATS.map((format) => (
+                <li key={format.name} className={styles.format}>
+                  <span className={styles.formatLength}>{format.length}</span>
+                  <span className={styles.formatName}>{format.name}</span>
+                  <span className={styles.formatDetail}>{format.detail}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
         </section>
 
         <section id="ruta" className={styles.routeSection} aria-labelledby="ruta-titulo">
@@ -90,6 +97,68 @@ export default function HomePage() {
             </p>
           </div>
           <RouteReveal />
+        </section>
+
+        <section id="nosotros" className={styles.about} aria-labelledby="nosotros-titulo">
+          <figure className={styles.aboutFigure}>
+            <picture>
+              <source
+                type="image/webp"
+                srcSet="/assets/img/sala-alba-960.webp 960w, /assets/img/sala-alba.webp 1600w"
+                sizes="(min-width: 60rem) 50vw, 100vw"
+              />
+              <img
+                src="/assets/img/sala-alba.webp"
+                alt="La sala de la academia al amanecer: un piano de cola, un micrófono, una guitarra y una batería frente a tres ventanales con luz dorada."
+                width={1600}
+                height={900}
+                loading="lazy"
+                decoding="async"
+                className={styles.aboutImage}
+              />
+            </picture>
+          </figure>
+          <div className={styles.aboutText}>
+            <h2 id="nosotros-titulo" className={styles.h2}>
+              Una escuela para subir juntos
+            </h2>
+            {/* Historia provisional (D-020): reemplazar con la del cliente. */}
+            <p className={styles.lead}>
+              CIMA empezó en un salón con un piano prestado y cuatro estudiantes. Hoy es una
+              academia donde niños, jóvenes y adultos aprenden música con una ruta clara y
+              profesores que saben en qué va cada uno.
+            </p>
+            <ul className={styles.values}>
+              {VALUES.map((value) => (
+                <li key={value.title} className={styles.value}>
+                  <h3 className={styles.valueTitle}>{value.title}</h3>
+                  <p className={styles.valueLine}>{value.line}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        <section className={styles.section} aria-labelledby="equipo-titulo">
+          <div className={styles.sectionHead}>
+            <h2 id="equipo-titulo" className={styles.h2}>
+              Quiénes enseñan
+            </h2>
+          </div>
+          <ul className={styles.team}>
+            {TEAM.map((person) => (
+              <li key={person.name} className={styles.person} data-instrument={person.instrument}>
+                <span className={styles.portrait} aria-hidden="true">
+                  {person.initials}
+                </span>
+                <div className={styles.personText}>
+                  <h3 className={styles.personName}>{person.name}</h3>
+                  <p className={styles.personRole}>{person.role}</p>
+                  <p className={styles.personBio}>{person.bio}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
         </section>
 
         <section id="testimonios" className={styles.section} aria-labelledby="voces-titulo">
@@ -120,14 +189,105 @@ export default function HomePage() {
           </p>
           <TrialClass label="Agenda tu clase de prueba" />
         </section>
+
+        <section id="contacto" className={styles.contact} aria-labelledby="contacto-titulo">
+          <div className={styles.contactInfo}>
+            <h2 id="contacto-titulo" className={styles.h2}>
+              Visítanos o escríbenos
+            </h2>
+            <p className={styles.lead}>
+              Resolvemos dudas sobre horarios, niveles y valores. Si ya sabes qué quieres tocar,
+              agenda directo tu clase de prueba.
+            </p>
+            <ul className={styles.contactList}>
+              <li>
+                <Icon name="correo" size={22} />
+                <span>
+                  <span className={styles.contactLabel}>Correo</span>
+                  <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
+                </span>
+              </li>
+              <li>
+                <Icon name="telefono" size={22} />
+                <span>
+                  <span className={styles.contactLabel}>Teléfono y WhatsApp</span>
+                  <a href={`tel:${CONTACT.phoneHref}`}>{CONTACT.phone}</a>
+                </span>
+              </li>
+              <li>
+                <Icon name="ubicacion" size={22} />
+                <span>
+                  <span className={styles.contactLabel}>Sede</span>
+                  {CONTACT.address}, {CONTACT.city}
+                </span>
+              </li>
+              <li>
+                <Icon name="reloj" size={22} />
+                <span>
+                  <span className={styles.contactLabel}>Horario de atención</span>
+                  {CONTACT.hours.map((h) => (
+                    <span key={h.days} className={styles.hour}>
+                      {h.days}: {h.time}
+                    </span>
+                  ))}
+                </span>
+              </li>
+            </ul>
+          </div>
+          <ContactForm />
+        </section>
       </main>
 
       <footer className={styles.footer}>
-        <Logo size={28} />
-        <p>
-          Escríbenos a <a href="mailto:hola@cima.demo">hola@cima.demo</a>
-        </p>
-        <p className={styles.small}>Demo con datos ficticios.</p>
+        <div className={styles.footerGrid}>
+          <div className={styles.footerBrand}>
+            <Logo size={32} />
+            <p>Academia de música. Piano, canto, guitarra y batería en nueve niveles.</p>
+          </div>
+          <nav aria-label="Secciones" className={styles.footerCol}>
+            <h2 className={styles.footerTitle}>Academia</h2>
+            <ul>
+              <li>
+                <a href="#instrumentos">Clases</a>
+              </li>
+              <li>
+                <a href="#ruta">Ruta de niveles</a>
+              </li>
+              <li>
+                <a href="#nosotros">Sobre nosotros</a>
+              </li>
+              <li>
+                <a href="#contacto">Contacto</a>
+              </li>
+            </ul>
+          </nav>
+          <div className={styles.footerCol}>
+            <h2 className={styles.footerTitle}>Contacto</h2>
+            <ul>
+              <li>
+                <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
+              </li>
+              <li>
+                <a href={`tel:${CONTACT.phoneHref}`}>{CONTACT.phone}</a>
+              </li>
+              <li>{CONTACT.city}</li>
+              {CONTACT.social.map((s) => (
+                <li key={s.network}>
+                  {s.network}: {s.handle}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className={styles.footerCol}>
+            <h2 className={styles.footerTitle}>Plataforma</h2>
+            <ul>
+              <li>
+                <Link href="/login">Entrar</Link>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <p className={styles.small}>© 2026 CIMA Academia de música · Demo con datos ficticios.</p>
       </footer>
     </>
   );
