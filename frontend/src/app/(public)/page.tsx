@@ -1,4 +1,3 @@
-import Link from 'next/link';
 import { Icon } from '@/components/atoms/Icon/Icon';
 import { Logo } from '@/components/atoms/Logo/Logo';
 import { PlayDemoButton } from '@/components/molecules/PlayDemoButton/PlayDemoButton';
@@ -10,7 +9,8 @@ import { CONTACT } from '@/lib/demo/contact';
 import { ClassTabs } from './_components/ClassTabs';
 import { ContactForm } from './_components/ContactForm';
 import { RouteReveal } from './_components/RouteReveal';
-import { SiteHeader } from './_components/SiteHeader';
+import { PlatformLink } from './_components/PlatformLink';
+import { PortadaHeader } from './_components/PortadaHeader';
 import { TrialClass } from './_components/TrialClass';
 import styles from './portada.module.css';
 
@@ -22,7 +22,7 @@ export default function HomePage() {
       <a href="#instrumentos" className={styles.skip}>
         Saltar al contenido
       </a>
-      <SiteHeader />
+      <PortadaHeader />
 
       <main>
         <FogBackdrop className={styles.hero}>
@@ -40,9 +40,7 @@ export default function HomePage() {
               </p>
               <div className={styles.heroActions}>
                 <TrialClass />
-                <Link href="/login" className={styles.heroLink}>
-                  Entrar a la plataforma
-                </Link>
+                <PlatformLink className={styles.heroLink} />
               </div>
               <PlayDemoButton className={styles.heroPlay} />
             </div>
@@ -282,7 +280,7 @@ export default function HomePage() {
             <h2 className={styles.footerTitle}>Plataforma</h2>
             <ul>
               <li>
-                <Link href="/login">Entrar</Link>
+                <PlatformLink short />
               </li>
             </ul>
           </div>

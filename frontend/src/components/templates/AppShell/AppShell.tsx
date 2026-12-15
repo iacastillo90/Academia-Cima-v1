@@ -4,7 +4,8 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, type ReactNode } from 'react';
 import { Icon, type IconName } from '@/components/atoms/Icon/Icon';
-import { LogoMark } from '@/components/atoms/Logo/Logo';
+import { SITE_SECTIONS, SiteHeader } from '@/components/organisms/SiteHeader/SiteHeader';
+import { initials } from '@/lib/format';
 import styles from './AppShell.module.css';
 
 export interface NavItem {
@@ -21,25 +22,16 @@ export interface AppShellProps {
   children: ReactNode;
 }
 
-function initials(name: string) {
-  return name
-    .split(/\s+/)
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((word) => word[0])
-    .join('')
-    .toUpperCase();
-}
-
 const today = () =>
   new Intl.DateTimeFormat('es-CO', { weekday: 'long', day: 'numeric', month: 'long' }).format(
     new Date(),
   );
 
 /**
- * Marco de los paneles: sólido y sobrio (cima-design, "dos mundos"). En escritorio, menú
- * lateral fijo en noche con la luz del alba marcando la sección actual; en el celular, una
- * barra arriba y el mismo menú en un cajón.
+ * Marco de los paneles: sólido y sobrio (cima-design, "dos mundos"). Arriba, el mismo
+ * encabezado de la portada para ir a sus secciones sin cerrar la sesión; en escritorio, debajo,
+ * el menú lateral del panel con la luz del alba marcando la sección actual. En el celular, un
+ * solo menú en un cajón reúne el panel, la academia y la salida.
  */
 export function AppShell({ nav, userName, roleLabel, onLogout, children }: AppShellProps) {
   const pathname = usePathname();
@@ -51,44 +43,26 @@ export function AppShell({ nav, userName, roleLabel, onLogout, children }: AppSh
     drawer.current?.close();
   }, [pathname]);
 
-  const menu = (
-    <>
-      <nav aria-label="Secciones" className={styles.nav}>
-        <ul className={styles.navList}>
-          {nav.map((item) => {
-            const active = item.href === home ? pathname === home : pathname.startsWith(item.href);
-            return (
-              <li key={item.href}>
-                <Link
-                  href={item.href}
-                  className={styles.navLink}
-                  aria-current={active ? 'page' : undefined}
-                >
-                  <Icon name={item.icon} />
-                  {item.label}
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
-      </nav>
-      <div className={styles.footer}>
-        <p className={styles.today}>{today()}</p>
-        <div className={styles.user}>
-          <span className={styles.initials} aria-hidden="true">
-            {initials(userName)}
-          </span>
-          <span className={styles.who}>
-            <span className={styles.userName}>{userName}</span>
-            <span className={styles.role}>{roleLabel}</span>
-          </span>
-        </div>
-        <button type="button" className={styles.logout} onClick={onLogout} data-sim="salir">
-          <Icon name="salir" size={18} />
-          Salir
-        </button>
-      </div>
-    </>
+  const panelNav = (
+    <nav aria-label="Tu panel" className={styles.nav}>
+      <ul className={styles.navList}>
+        {nav.map((item) => {
+          const active = item.href === home ? pathname === home : pathname.startsWith(item.href);
+          return (
+            <li key={item.href}>
+              <Link
+                href={item.href}
+                className={styles.navLink}
+                aria-current={active ? 'page' : undefined}
+              >
+                <Icon name={item.icon} />
+                {item.label}
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
+    </nav>
   );
 
   return (
@@ -97,43 +71,31 @@ export function AppShell({ nav, userName, roleLabel, onLogout, children }: AppSh
         Saltar al contenido
       </a>
 
-      <aside className={styles.sidebar} aria-label="Menú principal">
-        <Link href={home} className={styles.brand}>
-          <LogoMark size={34} />
-          <span className={styles.brandWords}>
-            <span className={styles.brandName}>CIMA</span>{' '}
-            <span className={styles.brandRole}>{roleLabel}</span>
-          </span>
-        </Link>
-        {menu}
-      </aside>
+      <SiteHeader
+        mode="panel"
+        user={{ name: userName, roleLabel, home }}
+        onLogout={onLogout}
+        onOpenMenu={() => drawer.current?.showModal()}
+      />
 
-      <header className={styles.topbar}>
-        <button
-          type="button"
-          className={styles.menuButton}
-          onClick={() => drawer.current?.showModal()}
-          aria-haspopup="dialog"
-        >
-          <Icon name="menu" size={22} />
-          <span className="visually-hidden">Abrir menú</span>
-        </button>
-        <Link href={home} className={styles.topBrand}>
-          <LogoMark size={26} />
-          CIMA
-        </Link>
-        <span className={styles.topInitials} aria-label={`${userName}, ${roleLabel}`} role="img">
-          {initials(userName)}
-        </span>
-      </header>
+      <aside className={styles.sidebar} aria-label="Menú del panel">
+        <p className={styles.sideTitle}>
+          <span className={styles.sideKicker}>Tu panel</span>
+          {roleLabel}
+        </p>
+        {panelNav}
+        <p className={styles.today}>{today()}</p>
+      </aside>
 
       <dialog ref={drawer} className={styles.drawer} aria-label="Menú">
         <div className={styles.drawerHead}>
-          <span className={styles.brand}>
-            <LogoMark size={30} />
-            <span className={styles.brandWords}>
-              <span className={styles.brandName}>CIMA</span>{' '}
-              <span className={styles.brandRole}>{roleLabel}</span>
+          <span className={styles.user}>
+            <span className={styles.initials} aria-hidden="true">
+              {initials(userName)}
+            </span>
+            <span className={styles.who}>
+              <span className={styles.userName}>{userName}</span>
+              <span className={styles.role}>{roleLabel}</span>
             </span>
           </span>
           <button
@@ -145,7 +107,34 @@ export function AppShell({ nav, userName, roleLabel, onLogout, children }: AppSh
             <span className="visually-hidden">Cerrar menú</span>
           </button>
         </div>
-        {menu}
+
+        <p className={styles.groupTitle}>Tu panel</p>
+        {panelNav}
+
+        <p className={styles.groupTitle}>La academia</p>
+        <nav aria-label="La academia">
+          <ul className={styles.navList}>
+            {SITE_SECTIONS.map((section) => (
+              <li key={section.id}>
+                <a
+                  href={`/#${section.id}`}
+                  className={styles.navLink}
+                  onClick={() => drawer.current?.close()}
+                >
+                  {section.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <div className={styles.footer}>
+          <p className={styles.today}>{today()}</p>
+          <button type="button" className={styles.logout} onClick={onLogout} data-sim="salir">
+            <Icon name="salir" size={18} />
+            Salir
+          </button>
+        </div>
       </dialog>
 
       <main id="contenido" className={styles.main} tabIndex={-1}>

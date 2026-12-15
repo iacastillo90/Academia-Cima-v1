@@ -15,3 +15,13 @@ export const formatScore = (value: number) => score.format(value);
 export const formatPercent = (ratio: number) => percent.format(ratio);
 /** $ 1.234.567 */
 export const formatCOP = (value: number) => cop.format(value);
+
+/** "Laura Méndez" → "LM" */
+export const initials = (name: string) =>
+  name
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((word) => word[0])
+    .join('')
+    .toUpperCase();
