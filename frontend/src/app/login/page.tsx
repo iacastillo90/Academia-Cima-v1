@@ -1,0 +1,29 @@
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import { Logo } from '@/components/atoms/Logo/Logo';
+import { FogBackdrop } from '@/components/organisms/FogBackdrop/FogBackdrop';
+import { LoginForm } from './LoginForm';
+import styles from './login.module.css';
+
+export const metadata: Metadata = {
+  title: 'Entrar · Academia CIMA',
+};
+
+export default function LoginPage() {
+  return (
+    <FogBackdrop className={styles.page}>
+      <div className={styles.layout}>
+        <div className={styles.intro}>
+          <Link href="/" className={styles.brand} aria-label="Academia CIMA, ir a la portada">
+            <Logo size={40} />
+          </Link>
+          <h1 className={styles.title}>Qué bueno verte de nuevo</h1>
+          <p className={styles.lead}>
+            Tu clase, tu ruta y tu compañero te esperan donde los dejaste.
+          </p>
+        </div>
+        <LoginForm />
+      </div>
+    </FogBackdrop>
+  );
+}

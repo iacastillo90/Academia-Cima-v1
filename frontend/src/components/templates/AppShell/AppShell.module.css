@@ -1,0 +1,139 @@
+.shell {
+  min-height: 100vh;
+  background: var(--surface-base);
+}
+
+.skip {
+  position: absolute;
+  left: var(--space-4);
+  top: calc(-1 * var(--space-8));
+  z-index: 10;
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-sm);
+  background: var(--surface-inverse);
+  color: var(--text-inverse);
+}
+
+.skip:focus {
+  top: var(--space-3);
+}
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: var(--surface-raised);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: var(--space-3) var(--space-5);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--text-primary);
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-variation-settings: 'opsz' 72;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+}
+
+/* La firma: una luz que sube */
+.user {
+  display: grid;
+  margin-left: auto;
+  text-align: right;
+  line-height: var(--leading-tight);
+}
+
+.userName {
+  font-weight: var(--weight-semibold);
+  font-size: var(--text-sm);
+}
+
+.role {
+  color: var(--text-secondary);
+  font-size: var(--text-xs);
+}
+
+.logout {
+  min-height: var(--control-height-sm);
+  padding: 0 var(--space-3);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: var(--text-primary);
+  font: inherit;
+  font-size: var(--text-sm);
+  cursor: pointer;
+}
+
+.logout:hover {
+  background: var(--surface-sunken);
+}
+
+.nav {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 0 var(--space-5);
+  overflow-x: auto;
+}
+
+.navList {
+  display: flex;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.navLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--control-height);
+  padding: 0 var(--space-3);
+  border-bottom: 2px solid transparent;
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.navLink:hover {
+  color: var(--text-primary);
+}
+
+.navLink[aria-current='page'] {
+  border-bottom-color: var(--accent);
+  color: var(--text-primary);
+  font-weight: var(--weight-semibold);
+}
+
+.main {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: var(--space-6) var(--space-5) var(--space-9);
+}
+
+.main:focus {
+  outline: none;
+}
+
+@media (max-width: 30rem) {
+  .user {
+    display: none;
+  }
+  .logout {
+    margin-left: auto;
+  }
+}
