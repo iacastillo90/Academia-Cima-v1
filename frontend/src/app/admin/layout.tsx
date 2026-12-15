@@ -2,10 +2,10 @@ import type { ReactNode } from 'react';
 import { RoleShell } from '@/components/templates/RoleShell/RoleShell';
 
 const NAV = [
-  { href: '/admin', label: 'Academia' },
-  { href: '/admin/reportes', label: 'Reportes' },
-  { href: '/admin/estudiantes', label: 'Estudiantes' },
-  { href: '/admin/pagos', label: 'Pagos' },
+  { href: '/admin', label: 'Academia', icon: 'academia' },
+  { href: '/admin/reportes', label: 'Reportes', icon: 'reportes' },
+  { href: '/admin/estudiantes', label: 'Estudiantes', icon: 'estudiantes' },
+  { href: '/admin/pagos', label: 'Pagos', icon: 'pagos' },
 ] as const;
 
 export default function AdminLayout({ children }: { children: ReactNode }) {
