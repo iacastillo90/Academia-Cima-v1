@@ -1,0 +1,377 @@
+.page {
+  min-height: 100vh;
+}
+
+/* Mundo inmersivo: noche abajo, alba arriba, niebla que respira */
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: var(--color-niebla);
+  background:
+    radial-gradient(
+      120% 70% at 70% 0%,
+      color-mix(in srgb, var(--color-alba) 34%, transparent),
+      transparent 60%
+    ),
+    linear-gradient(
+      to top,
+      var(--color-noche) 35%,
+      color-mix(in srgb, var(--color-noche) 80%, var(--color-piedra)) 100%
+    );
+  padding: var(--space-9) var(--space-5) var(--space-8);
+}
+
+.fog {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+.fog span {
+  position: absolute;
+  left: -20%;
+  width: 140%;
+  height: 45%;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--color-cielo) 22%, transparent),
+    transparent
+  );
+  filter: blur(8px);
+  animation: drift calc(var(--dur-respiro) * 3) var(--ease-respiro) infinite alternate;
+}
+
+.fog span:nth-child(1) {
+  bottom: -10%;
+}
+.fog span:nth-child(2) {
+  bottom: 12%;
+  opacity: 0.7;
+  animation-duration: calc(var(--dur-respiro) * 4);
+  animation-direction: alternate-reverse;
+}
+.fog span:nth-child(3) {
+  bottom: 32%;
+  opacity: 0.45;
+  animation-duration: calc(var(--dur-respiro) * 5);
+}
+
+@keyframes drift {
+  to {
+    transform: translateX(8%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fog span {
+    animation: none;
+  }
+}
+
+.heroInner {
+  display: grid;
+  gap: var(--space-5);
+  max-width: 64rem;
+  margin: 0 auto;
+}
+
+.heroTitle {
+  font-size: var(--text-display);
+  font-weight: 400;
+  font-variation-settings: 'opsz' 144;
+  letter-spacing: -0.01em;
+}
+
+.heroLead {
+  font-size: var(--text-lg);
+  color: color-mix(in srgb, var(--color-niebla) 82%, transparent);
+}
+
+.onDark {
+  color: var(--color-niebla);
+  text-decoration-color: color-mix(in srgb, var(--color-niebla) 40%, transparent);
+}
+
+.onDark:focus-visible {
+  outline-color: var(--color-alba);
+}
+
+/* Mundo de trabajo: sólido, sobrio */
+.main {
+  max-width: 64rem;
+  margin: 0 auto;
+  padding: var(--space-7) var(--space-5) var(--space-9);
+}
+
+.section {
+  display: grid;
+  gap: var(--space-5);
+  padding: var(--space-7) 0;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.section:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.h2 {
+  font-size: var(--text-2xl);
+}
+
+.h3 {
+  font-family: var(--font-ui);
+  font-size: var(--text-md);
+  font-weight: var(--weight-semibold);
+  margin-top: var(--space-3);
+}
+
+.lead {
+  color: var(--text-secondary);
+}
+
+.small {
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.swatches,
+.inkList,
+.instruments,
+.scale,
+.avatars {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* Paleta como una tira continua, no una rejilla de tarjetas */
+.swatches {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+}
+
+@media (min-width: 720px) {
+  .swatches {
+    grid-template-columns: repeat(8, 1fr);
+  }
+}
+
+.swatch {
+  display: grid;
+  gap: var(--space-1);
+  padding-bottom: var(--space-3);
+  background: var(--surface-raised);
+}
+
+.chip {
+  display: block;
+  height: 88px;
+}
+
+.swatchName,
+.swatch .small {
+  padding: 0 var(--space-3);
+}
+
+.swatchName {
+  font-weight: var(--weight-semibold);
+}
+
+.inkList {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.ink {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-1) var(--space-4);
+}
+
+.inkSample {
+  font-weight: var(--weight-semibold);
+  min-width: 15rem;
+}
+
+.instruments {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-5);
+}
+
+.instrument {
+  display: grid;
+  padding-left: var(--space-3);
+  border-left: 4px solid var(--instrument);
+}
+
+.instrument:first-child {
+  border-left-color: var(--color-piano-contra);
+}
+
+.instrumentName {
+  font-weight: var(--weight-semibold);
+}
+
+.display {
+  font-family: var(--font-display);
+  font-size: var(--text-display);
+  font-variation-settings: 'opsz' 144;
+  line-height: var(--leading-tight);
+  max-width: none;
+}
+
+.scale {
+  display: grid;
+}
+
+.scaleRow {
+  display: grid;
+  grid-template-columns: 7rem 1fr;
+  align-items: baseline;
+  gap: var(--space-4);
+  padding: var(--space-2) 0;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.scaleSample {
+  line-height: var(--leading-tight);
+  overflow-wrap: anywhere;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+  color: var(--text-primary);
+}
+
+.fields {
+  display: grid;
+  gap: var(--space-5);
+}
+
+@media (min-width: 720px) {
+  .fields {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.gradeDemo {
+  display: grid;
+  gap: var(--space-5);
+  padding: var(--space-4) var(--space-5);
+  border-radius: var(--radius-lg);
+  background: var(--surface-raised);
+  box-shadow: var(--shadow-1);
+}
+
+@media (min-width: 720px) {
+  .gradeDemo {
+    grid-template-columns: 1fr 14rem;
+    align-items: center;
+  }
+}
+
+.average {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.averageLabel {
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+}
+
+.averageValue {
+  font-family: var(--font-display);
+  font-size: var(--text-3xl);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.list {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.avatars {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-6);
+}
+
+.avatars li {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-2);
+}
+
+.motionDemo {
+  display: grid;
+  gap: var(--space-4);
+  justify-items: start;
+}
+
+.motionTracks {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.motionTrack {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.motionName {
+  font-weight: var(--weight-semibold);
+}
+
+.motionDot {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-full);
+  background: var(--color-alba);
+  box-shadow: 0 0 24px color-mix(in srgb, var(--color-alba) 60%, transparent);
+}
+
+.motionDot[data-curve='ascenso'] {
+  animation: ascend var(--dur-celebracion) var(--ease-ascenso) both;
+}
+
+.motionDot[data-curve='respiro'] {
+  animation: breathe var(--dur-respiro) var(--ease-respiro) infinite;
+}
+
+@keyframes ascend {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+
+@keyframes breathe {
+  50% {
+    transform: scale(1.12);
+    opacity: 0.75;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .motionDot[data-curve] {
+    animation: none;
+  }
+}

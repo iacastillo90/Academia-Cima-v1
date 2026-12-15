@@ -1,0 +1,38 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-1) var(--space-3) var(--space-1) var(--space-3);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-full);
+  background: var(--surface-raised);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.compact {
+  padding: 2px var(--space-2);
+  gap: var(--space-1);
+}
+
+.path {
+  width: 54px;
+  height: 18px;
+}
+
+.compact .path {
+  width: 40px;
+  height: 14px;
+}
+
+.reached {
+  fill: var(--color-alba);
+  stroke: var(--color-alba-tinta);
+  stroke-width: 0.6;
+}
+
+.ahead {
+  fill: var(--border-strong);
+}

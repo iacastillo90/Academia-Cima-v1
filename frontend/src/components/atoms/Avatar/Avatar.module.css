@@ -1,0 +1,57 @@
+.avatar {
+  display: block;
+  overflow: visible;
+  --avatar-light: var(--color-alba);
+  --avatar-leaf: var(--color-musgo);
+}
+
+.halo {
+  fill: var(--avatar-light);
+  opacity: 0.18;
+}
+
+.petal {
+  fill: var(--avatar-leaf);
+  opacity: 0.85;
+}
+
+.floreciendo .petal,
+.radiante .petal {
+  fill: var(--avatar-light);
+  opacity: 0.55;
+}
+
+.core {
+  fill: var(--avatar-light);
+}
+
+.breath {
+  transform-origin: 50px 50px;
+  animation: breathe var(--dur-respiro) var(--ease-respiro) infinite;
+}
+
+/* Latente: pierde brillo desde cualquier etapa; no se vuelve gris muerto */
+.latent {
+  --avatar-light: var(--color-latente);
+  --avatar-leaf: var(--color-latente);
+}
+
+.latent .breath {
+  animation-duration: calc(var(--dur-respiro) * 1.6);
+}
+
+.latent .halo {
+  opacity: 0.08;
+}
+
+@keyframes breathe {
+  50% {
+    transform: scale(1.04);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .breath {
+    animation: none;
+  }
+}
