@@ -94,8 +94,9 @@ Fase actual: **demo** para presentar al cliente. Moneda: pesos colombianos (COP)
   tests/
 /frontend
   src/
-    app/                # App Router: un grupo por rol, con su prefijo de URL dentro
-      (public)/ (profesor)/profesor/ (estudiante)/estudiante/ (admin)/admin/
+    app/                # App Router
+      (public)/         # portada y páginas públicas (grupo, sin segmento en la URL)
+      profesor/ estudiante/ admin/   # segmentos normales, cada uno con su layout.tsx
     components/
       atoms/ molecules/ organisms/ templates/
     experience/         # 3D (R3F), Rive, GSAP: solo cliente, con respaldo
@@ -140,7 +141,7 @@ Ajusta la estructura si hay una razón, pero propónla antes.
 ## 8. Calidad
 
 - Backend: `ruff` + `pytest`. Tests al menos para métricas, permisos por rol y estados del avatar.
-- Frontend: `tsc --noEmit` + `eslint` + `prettier`. Revisa cada pantalla en 375 px y en escritorio.
+- Frontend: `tsc --noEmit` + `eslint` + `prettier` + `next build` sin errores. Revisa cada pantalla en 375 px y en escritorio.
 - Antes de entregar, todo pasa en local. Si algo falla, dilo; no lo escondas.
 - Los permisos se validan en el backend, no solo ocultando botones.
 

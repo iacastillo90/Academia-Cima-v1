@@ -148,10 +148,13 @@ Ejecútala en la rama `agent/h0-design-system` (ver `ORCHESTRATION.md`). Al term
 4. **Crea `design/`** en la raíz:
    ```
    design/
-     moodboard/README.md   # aquí el equipo agregará 10–15 referencias reales; déjalo con la plantilla
      references/           # pantallas aprobadas (vacío por ahora)
-     assets/3d/ assets/rive/ assets/video/
+     assets/               # ORIGINALES: fuentes editables, nunca se sirven en la web
+       blender/            # .blend de escenas, instrumentos y renders de video
+       rive/               # archivos Rive editables
+       moodboard/README.md # aquí el equipo agregará 10–15 referencias reales; déjalo con la plantilla
    ```
+   Los archivos **servidos** (optimizados para la web) van en `frontend/public/assets/{3d,rive,video}/`. Nada de `design/assets/` se importa desde el frontend.
 5. **Construye una página `/styleguide`** (solo en desarrollo): paleta, tipografía, botones, inputs, tarjetas, una fila de calificación, un badge de nivel y una demo de las curvas de movimiento. Es la vara de medir de todo lo que venga.
 6. **Agrega una línea en `AGENTS.md`**, sección 7: "Antes de cualquier tarea de UI, lee `UX.md` y carga la skill `cima-design`".
 7. **Entrega**: resumen, capturas de `/styleguide` en 375 px y escritorio, y las decisiones que tomaste por tu cuenta, para que las validemos.
@@ -163,10 +166,10 @@ Ejecútala en la rama `agent/h0-design-system` (ver `ORCHESTRATION.md`). Al term
 1. Modelar en Blender con bajo número de polígonos; la belleza viene de la luz y el material, no de la geometría.
 2. **Hornear la iluminación** en texturas (bake) para no calcular luces en tiempo real.
 3. Exportar **glTF binario (.glb)**.
-4. Comprimir: `gltf-transform optimize entrada.glb salida.glb --compress meshopt --texture-compress webp`.
+4. Comprimir desde el original hacia la carpeta servida: `gltf-transform optimize design/assets/blender/export/<nombre>.glb frontend/public/assets/3d/<nombre>.glb --compress meshopt --texture-compress webp`. El `.glb` sin comprimir no se sirve.
 5. Presupuesto: **≤ 2 MB por escena**, ≤ 50k triángulos, texturas ≤ 2048 px.
 6. Carga diferida: el 3D se carga después del contenido principal, con un póster (imagen) mientras tanto.
-7. Respaldo: en dispositivos lentos (detectar con `navigator.hardwareConcurrency`, `deviceMemory` o FPS bajos) y con `prefers-reduced-motion` se muestra un video en bucle (`.webm` + `.mp4`, ≤ 3 MB, sin audio) o la imagen.
+7. Respaldo: en dispositivos lentos (detectar con `navigator.hardwareConcurrency`, `deviceMemory` o FPS bajos) y con `prefers-reduced-motion` se muestra un video en bucle (`.webm` + `.mp4`, ≤ 3 MB, sin audio, en `frontend/public/assets/video/`) o la imagen. El render maestro del video se queda en `design/assets/blender/`.
 8. Hasta que haya modelos reales, usa formas primitivas o placeholders y marca el archivo con `// TODO: modelo final`.
 
 ---

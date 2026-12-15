@@ -52,7 +52,7 @@ El mayor riesgo de conflicto está en los archivos compartidos. Cada zona tiene 
 | `backend/app/models/`, `backend/alembic/` (migraciones) | **Orquestador** (o un único subagente designado por hito) | Las migraciones se crean de una en una, en serie. Nunca dos agentes generan migraciones en paralelo |
 | `backend/app/schemas/` + contrato de API (`openapi.json`) | Orquestador | Se define **antes** de repartir el trabajo (§4) |
 | `backend/app/api/<dominio>/`, `services/<dominio>/` | Subagente backend del dominio | Un dominio por agente: `auth`, `academia`, `calificaciones`, `diario`, `metrics`, `ai`, `pagos` |
-| `frontend/src/app/(<rol>)/` | Subagente frontend del rol | Un rol por agente: `public`, `profesor`, `estudiante`, `admin` |
+| `frontend/src/app/<rol>/` (y `app/(public)/` para la portada) | Subagente frontend del rol | Un rol por agente: `public`, `profesor`, `estudiante`, `admin` |
 | `frontend/src/design/`, `src/components/` (átomos a plantillas), `src/experience/` | Subagente de diseño | Los demás **usan** componentes; si falta uno, lo piden, no lo crean en paralelo |
 | `frontend/src/lib/api/` (cliente y tipos generados) | Orquestador | Se regenera desde `openapi.json` |
 | `package.json`, lockfiles, `pyproject.toml` | **Orquestador** | Los subagentes piden dependencias; el orquestador las agrega en un commit propio en `integracion` |
@@ -118,11 +118,11 @@ El revisor **nunca** es el mismo agente que escribió el código. El trabajo no 
 
 | Agente | Backend | Frontend | Base de datos |
 |---|---|---|---|
-| Orquestador / integración | 8000 | 5173 | `cima.db` |
-| Agente 1 | 8001 | 5174 | `cima.agente1.db` |
-| Agente 2 | 8002 | 5175 | `cima.agente2.db` |
-| Agente 3 | 8003 | 5176 | `cima.agente3.db` |
-| Agente 4 | 8004 | 5177 | `cima.agente4.db` |
+| Orquestador / integración | 8000 | 3000 | `cima.db` |
+| Agente 1 | 8001 | 3001 | `cima.agente1.db` |
+| Agente 2 | 8002 | 3002 | `cima.agente2.db` |
+| Agente 3 | 8003 | 3003 | `cima.agente3.db` |
+| Agente 4 | 8004 | 3004 | `cima.agente4.db` |
 
 Los puertos se pasan por `.env` de cada worktree. Cada agente detiene solo los procesos que inició.
 
@@ -135,7 +135,7 @@ Archivo `.orchestration/board.md`, mantenido por el orquestador:
 ```markdown
 | Tarea | Agente | Rama | Zona | Estado | Bloqueado por |
 |---|---|---|---|---|---|
-| Clase de hoy UI | frontend-profesor | agent/h2-front-clase-hoy | app/(profesor) | en curso | — |
+| Clase de hoy UI | frontend-profesor | agent/h2-front-clase-hoy | app/profesor | en curso | — |
 ```
 
 Estados: `pendiente · en curso · en revisión · en integracion · bloqueado`.
@@ -149,7 +149,7 @@ Antes de asignar una tarea, el orquestador revisa que ninguna otra en curso toqu
 ## Tarea: <nombre>
 - Rol: <backend academia | frontend profesor | ...>
 - Rama: agent/<hito>-<area>-<tema>   Worktree: .worktrees/<agente>
-- Puertos: backend <800X>, frontend <517X>   DB: cima.<agente>.db
+- Puertos: backend <800X>, frontend <300X>   DB: cima.<agente>.db
 - Lee primero: AGENTS.md, <UX.md si es UI>, DEMO.md §<escena relacionada>
 - Objetivo: <qué debe existir al terminar, en una o dos frases>
 - Contrato: <endpoints / tipos que debe implementar o consumir>
