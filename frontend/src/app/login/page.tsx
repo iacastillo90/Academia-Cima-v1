@@ -15,7 +15,11 @@ export default function LoginPage() {
     <FogBackdrop className={styles.page}>
       <div className={styles.layout}>
         <div className={styles.intro}>
-          <Link href="/" className={styles.brand} aria-label="Academia CIMA, ir a la portada">
+          <Link
+            href="/"
+            className={styles.brand}
+            aria-label="CIMA Academia de música, ir a la portada"
+          >
             <Logo size={40} />
           </Link>
           <h1 className={styles.title}>Qué bueno verte de nuevo</h1>

@@ -18,7 +18,7 @@ export default function HomePage() {
         Saltar al contenido
       </a>
       <header className={styles.header}>
-        <Link href="/" className={styles.logoLink} aria-label="Academia CIMA, inicio">
+        <Link href="/" className={styles.logoLink} aria-label="CIMA Academia de música, inicio">
           <Logo size={36} />
         </Link>
         <nav aria-label="Principal" className={styles.headerNav}>

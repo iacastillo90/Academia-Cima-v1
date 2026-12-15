@@ -213,15 +213,16 @@
   gap: var(--space-4);
   /* Cada tramo se corre un poco: la línea sube en diagonal */
   margin-left: calc((var(--step) - 1) * min(3.5vw, var(--space-6)));
-  opacity: 0.45;
+  /* Los tramos por venir quedan en segundo plano, pero siempre legibles (AA) */
+  color: var(--text-secondary);
   transition:
-    opacity var(--dur-vista) var(--ease-ascenso),
+    color var(--dur-vista) var(--ease-ascenso),
     transform var(--dur-vista) var(--ease-ascenso);
   transform: translateY(6px);
 }
 
 .step[data-lit] {
-  opacity: 1;
+  color: var(--text-primary);
   transform: none;
 }
 
@@ -230,7 +231,7 @@
   place-items: center;
   width: 2.5rem;
   height: 2.5rem;
-  border: 1px solid var(--border-strong);
+  border: 1px dashed var(--border-strong);
   border-radius: var(--radius-full);
   font-family: var(--font-display);
   font-size: var(--text-lg);
@@ -242,6 +243,7 @@
 }
 
 .step[data-lit] .stepNumber {
+  border-style: solid;
   border-color: var(--color-alba-tinta);
   background: var(--color-alba);
   color: var(--color-noche);
