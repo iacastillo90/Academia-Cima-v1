@@ -1,7 +1,7 @@
 'use client';
 
 import { usePathname, useRouter } from 'next/navigation';
-import { useEffect, type ReactNode } from 'react';
+import { useEffect, useRef, type ReactNode } from 'react';
 import { AppShell, type NavItem } from '@/components/templates/AppShell/AppShell';
 import { ROLE_LABEL, type Role } from '@/lib/demo/accounts';
 import { useCurrentAccount, useSession, useSessionHydrated } from '@/stores/session';
@@ -23,9 +23,11 @@ export function RoleShell({ role, nav, children }: RoleShellProps) {
   const router = useRouter();
   const pathname = usePathname();
   const allowed = account?.role === role;
+  // Al salir a propósito no se recuerda la página: quien entre después empieza en su inicio.
+  const leaving = useRef(false);
 
   useEffect(() => {
-    if (hydrated && !allowed) {
+    if (hydrated && !allowed && !leaving.current) {
       router.replace(`/login?next=${encodeURIComponent(pathname)}`);
     }
   }, [hydrated, allowed, pathname, router]);
@@ -40,6 +42,7 @@ export function RoleShell({ role, nav, children }: RoleShellProps) {
       userName={account.name}
       roleLabel={ROLE_LABEL[role]}
       onLogout={() => {
+        leaving.current = true;
         logout();
         router.replace('/login');
       }}

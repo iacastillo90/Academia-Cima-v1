@@ -96,6 +96,10 @@ Qué viene después: juegos por habilidad, IA para organizar las clases, pasarel
 
 ## 4. Plan B (que nada falle en vivo)
 
+**Simulación autoreproducible (D-023).** El botón "Ver la demo en acción", en la portada y en el login, deja la academia como al principio y recorre este guion solo, con subtítulos, en unos 3 minutos y 40 segundos. Se puede pausar, seguir o detener desde la barra de abajo. Sirve para abrir la reunión, para dejarla corriendo en una pantalla o como respaldo si algo falla en vivo. El guion de la simulación vive en `frontend/src/lib/simulation/script.ts`.
+
+En esta versión estática (D-022) no hay seed ni proveedor de IA: los datos son ficticios y fijos, y basta recargar o pulsar el botón para empezar limpio.
+
 - `LLM_PROVIDER=mock` disponible: el reporte se genera igual sin internet ni API key. Ensayar la demo con el proveedor real y con el mock.
 - Si el 3D va lento, la portada pasa sola al video en bucle o a la imagen.
 - `python seed.py --reset` antes de cada ensayo y antes de la demo real.

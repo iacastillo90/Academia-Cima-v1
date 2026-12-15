@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Logo } from '@/components/atoms/Logo/Logo';
+import { PlayDemoButton } from '@/components/molecules/PlayDemoButton/PlayDemoButton';
 import { FogBackdrop } from '@/components/organisms/FogBackdrop/FogBackdrop';
 import { LoginForm } from './LoginForm';
 import styles from './login.module.css';
@@ -21,6 +22,7 @@ export default function LoginPage() {
           <p className={styles.lead}>
             Tu clase, tu ruta y tu compañero te esperan donde los dejaste.
           </p>
+          <PlayDemoButton className={styles.play} />
         </div>
         <LoginForm />
       </div>

@@ -38,7 +38,7 @@ export function AppShell({ nav, userName, roleLabel, onLogout, children }: AppSh
             <span className={styles.userName}>{userName}</span>
             <span className={styles.role}>{roleLabel}</span>
           </div>
-          <button type="button" className={styles.logout} onClick={onLogout}>
+          <button type="button" className={styles.logout} onClick={onLogout} data-sim="salir">
             Salir
           </button>
         </div>

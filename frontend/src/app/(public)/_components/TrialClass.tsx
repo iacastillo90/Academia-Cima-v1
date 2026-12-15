@@ -101,7 +101,11 @@ export function TrialClass({
               <p className={styles.note}>Demo: este formulario no envía datos.</p>
               <div className={styles.actions}>
                 <Button type="submit">Pedir mi clase</Button>
-                <Button variant="quiet" onClick={() => dialog.current?.close()}>
+                <Button
+                  variant="quiet"
+                  data-sim="cerrar-clase-prueba"
+                  onClick={() => dialog.current?.close()}
+                >
                   Ahora no
                 </Button>
               </div>

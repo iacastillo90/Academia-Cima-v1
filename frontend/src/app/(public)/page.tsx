@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { InstrumentMark } from '@/components/atoms/InstrumentMark/InstrumentMark';
 import { Logo } from '@/components/atoms/Logo/Logo';
+import { PlayDemoButton } from '@/components/molecules/PlayDemoButton/PlayDemoButton';
 import { FogBackdrop } from '@/components/organisms/FogBackdrop/FogBackdrop';
 import { HeroScene } from '@/experience/HeroScene';
 import { INSTRUMENTS, TESTIMONIALS } from '@/lib/demo/catalog';
@@ -47,6 +48,7 @@ export default function HomePage() {
                   Entrar a la plataforma
                 </Link>
               </div>
+              <PlayDemoButton className={styles.heroPlay} />
             </div>
           </section>
         </FogBackdrop>
@@ -90,7 +92,7 @@ export default function HomePage() {
           <RouteReveal />
         </section>
 
-        <section className={styles.section} aria-labelledby="voces-titulo">
+        <section id="testimonios" className={styles.section} aria-labelledby="voces-titulo">
           <div className={styles.sectionHead}>
             <h2 id="voces-titulo" className={styles.h2}>
               Quienes ya están subiendo
