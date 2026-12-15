@@ -72,6 +72,7 @@ Fase actual: **demo** para presentar al cliente. Moneda: pesos colombianos (COP)
 
 ## 4. Stack y estructura
 
+- **Demo sin backend (D-022)**: para la demo todo vive en el frontend con datos ficticios fijos (`frontend/src/lib/demo/`). Lo que sigue sobre FastAPI aplica después de la demo.
 - **Backend**: Python 3.12, FastAPI, SQLAlchemy 2, Alembic, Pydantic v2. SQLite en la demo, Postgres después. Auth JWT con roles `admin | profesor | estudiante`.
 - **Frontend**: Next.js (App Router) + React + TypeScript, mobile-first, responsive real (nada se corta en el celular). Ver D-013.
   - FastAPI es el **único** backend. Nada de lógica de negocio en API routes, Server Actions ni route handlers de Next: el frontend solo consume la API.
