@@ -1,0 +1,48 @@
+.card {
+  --instrument: var(--border-strong);
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--surface-raised);
+  box-shadow:
+    inset 3px 0 0 var(--instrument),
+    var(--shadow-1);
+}
+
+.card[data-instrument='piano'] {
+  --instrument: var(--color-piedra);
+}
+.card[data-instrument='canto'] {
+  --instrument: var(--color-canto);
+}
+.card[data-instrument='guitarra'] {
+  --instrument: var(--color-guitarra);
+}
+.card[data-instrument='bateria'] {
+  --instrument: var(--color-bateria);
+}
+
+.body {
+  min-width: 0;
+}
+
+.name {
+  font-family: var(--font-ui);
+  font-size: var(--text-md);
+  font-weight: var(--weight-semibold);
+}
+
+.meta {
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.support {
+  color: var(--support);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+}

@@ -1,0 +1,33 @@
+.row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.who {
+  display: grid;
+  min-width: 0;
+}
+
+.name {
+  font-weight: var(--weight-semibold);
+}
+
+.skill {
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+}
+
+.input {
+  width: 5.5rem;
+  text-align: center;
+}
+
+.support {
+  grid-column: 1 / -1;
+  color: var(--support);
+  font-size: var(--text-sm);
+}
