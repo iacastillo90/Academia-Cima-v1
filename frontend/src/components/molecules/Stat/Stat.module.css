@@ -30,6 +30,13 @@
   font-size: var(--text-2xl);
   font-variant-numeric: tabular-nums;
   line-height: var(--leading-tight);
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 30rem) {
+  .value {
+    font-size: var(--text-xl);
+  }
 }
 
 .detail {

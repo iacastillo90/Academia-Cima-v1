@@ -1,0 +1,205 @@
+.tabs {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-2);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+@media (min-width: 40rem) {
+  .list {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.tab {
+  --instrument: var(--color-piedra);
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 4rem;
+  padding: var(--space-3) var(--space-3) var(--space-4);
+  border: 0;
+  background: transparent;
+  color: var(--text-secondary);
+  font: inherit;
+  font-size: var(--text-lg);
+  font-weight: var(--weight-semibold);
+  text-align: left;
+  cursor: pointer;
+  transition: color var(--dur-ui) var(--ease-ascenso);
+}
+
+.tab[data-instrument='canto'] {
+  --instrument: var(--color-canto);
+}
+.tab[data-instrument='guitarra'] {
+  --instrument: var(--color-guitarra);
+}
+.tab[data-instrument='bateria'] {
+  --instrument: var(--color-bateria);
+}
+
+.tab::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 3px;
+  border-radius: 3px 3px 0 0;
+  background: var(--instrument);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--dur-vista) var(--ease-ascenso);
+}
+
+.tab:hover,
+.tab[aria-selected='true'] {
+  color: var(--text-primary);
+}
+
+.tab[aria-selected='true']::after {
+  transform: none;
+}
+
+.tab:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: -2px;
+  border-radius: var(--radius-sm);
+}
+
+.panel {
+  display: grid;
+  gap: var(--space-6);
+  align-items: center;
+  animation: rise var(--dur-vista) var(--ease-ascenso);
+}
+
+.panel[hidden] {
+  display: none;
+}
+
+.panel:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 4px;
+  border-radius: var(--radius-md);
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+@media (min-width: 60rem) {
+  .panel {
+    grid-template-columns: 1.1fr 1fr;
+    gap: var(--space-8);
+  }
+}
+
+.figure {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: var(--color-noche);
+  box-shadow: var(--shadow-2);
+}
+
+/* La firma: una línea de luz que sube por el borde de la foto */
+.figure::after {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 3px;
+  background: linear-gradient(to top, var(--color-alba), transparent 80%);
+}
+
+.image {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.body {
+  display: grid;
+  gap: var(--space-4);
+  align-content: start;
+}
+
+.headline {
+  font-size: var(--text-2xl);
+  font-variation-settings: 'opsz' 96;
+}
+
+.summary {
+  color: var(--text-secondary);
+  font-size: var(--text-lg);
+  max-width: var(--measure);
+}
+
+.subhead {
+  font-family: var(--font-ui);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+}
+
+.learn {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.learn li {
+  display: flex;
+  gap: var(--space-3);
+  align-items: baseline;
+}
+
+.learn li::before {
+  content: '';
+  flex: none;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: var(--radius-full);
+  background: var(--color-alba);
+  transform: translateY(-1px);
+}
+
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-5);
+  margin: var(--space-2) 0 0;
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--border-subtle);
+}
+
+.facts dt {
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+}
+
+.facts dd {
+  margin: 0;
+  font-weight: var(--weight-semibold);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel {
+    animation: none;
+  }
+  .tab::after {
+    transition: none;
+  }
+}

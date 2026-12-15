@@ -2,7 +2,7 @@
   position: absolute;
   left: var(--space-4);
   top: calc(-1 * var(--space-8));
-  z-index: 20;
+  z-index: 50;
   padding: var(--space-2) var(--space-4);
   border-radius: var(--radius-sm);
   background: var(--color-niebla);
@@ -13,33 +13,10 @@
   top: var(--space-3);
 }
 
-/* Encabezado sobre la escena */
-.header {
-  position: absolute;
-  inset: 0 0 auto;
-  z-index: 10;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-4);
-  max-width: 72rem;
-  margin: 0 auto;
-  padding: var(--space-4) var(--space-5);
-  color: var(--color-niebla);
-}
-
-.logoLink {
-  color: inherit;
-  text-decoration: none;
-}
-
-.logoLink:focus-visible,
-.headerLink:focus-visible,
 .heroLink:focus-visible {
   outline-color: var(--color-alba);
 }
 
-.headerLink,
 .heroLink {
   display: inline-flex;
   align-items: center;
@@ -52,7 +29,6 @@
   text-underline-offset: 4px;
 }
 
-.headerLink:hover,
 .heroLink:hover {
   text-decoration-color: currentColor;
 }
@@ -122,6 +98,18 @@
   padding: var(--space-9) var(--space-5) 0;
 }
 
+/* El encabezado es fijo: las anclas no quedan debajo de él */
+.section,
+.routeSection,
+.about,
+.contact {
+  scroll-margin-top: 4.5rem;
+}
+
+.h3 {
+  font-size: var(--text-xl);
+}
+
 .sectionHead {
   display: grid;
   gap: var(--space-3);
@@ -136,65 +124,6 @@
 .lead {
   color: var(--text-secondary);
   font-size: var(--text-lg);
-}
-
-/* Instrumentos: escalonados, no una rejilla idéntica */
-.instruments {
-  display: grid;
-  gap: var(--space-5);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-@media (min-width: 48rem) {
-  .instruments {
-    grid-template-columns: repeat(4, 1fr);
-    align-items: end;
-  }
-  .instrument:nth-child(1) {
-    margin-bottom: var(--space-8);
-  }
-  .instrument:nth-child(2) {
-    margin-bottom: var(--space-6);
-  }
-  .instrument:nth-child(3) {
-    margin-bottom: var(--space-4);
-  }
-}
-
-.instrument {
-  --instrument: var(--color-piedra);
-  display: grid;
-  gap: var(--space-3);
-  padding: var(--space-5) var(--space-4);
-  border-top: 2px solid var(--instrument);
-  color: var(--text-primary);
-  transition: background-color var(--dur-ui) var(--ease-ascenso);
-}
-
-.instrument:hover,
-.instrument:focus-within,
-.instrument:focus-visible {
-  background: var(--surface-raised);
-}
-
-.instrument[data-instrument='canto'] {
-  --instrument: var(--color-canto);
-}
-.instrument[data-instrument='guitarra'] {
-  --instrument: var(--color-guitarra);
-}
-.instrument[data-instrument='bateria'] {
-  --instrument: var(--color-bateria);
-}
-
-.instrumentName {
-  font-size: var(--text-xl);
-}
-
-.instrumentLine {
-  color: var(--text-secondary);
 }
 
 /* Ruta de 9 niveles: un ascenso, la cima arriba */
@@ -334,14 +263,60 @@
 
 .footer {
   display: grid;
-  gap: var(--space-3);
-  padding: var(--space-7) max(var(--space-5), calc((100vw - 72rem) / 2 + var(--space-5)));
-  background: var(--surface-inverse);
-  color: var(--text-inverse);
+  gap: var(--space-7);
+  margin-top: var(--space-9);
+  padding: var(--space-8) max(var(--space-5), calc((100vw - 72rem) / 2 + var(--space-5)))
+    var(--space-6);
+  background: var(--color-noche);
+  color: var(--color-niebla);
+  border-top: 1px solid color-mix(in srgb, var(--color-alba) 30%, transparent);
 }
 
 .footer a {
   color: inherit;
+  text-decoration-color: color-mix(in srgb, var(--color-niebla) 40%, transparent);
+  text-underline-offset: 3px;
+}
+
+.footer a:hover {
+  text-decoration-color: var(--color-alba);
+}
+
+.footerGrid {
+  display: grid;
+  gap: var(--space-6);
+}
+
+@media (min-width: 48rem) {
+  .footerGrid {
+    grid-template-columns: 1.6fr 1fr 1.3fr 0.8fr;
+  }
+}
+
+.footerBrand {
+  display: grid;
+  align-content: start;
+  gap: var(--space-3);
+  max-width: 22rem;
+  color: color-mix(in srgb, var(--color-niebla) 82%, transparent);
+}
+
+.footerCol ul {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: color-mix(in srgb, var(--color-niebla) 82%, transparent);
+  overflow-wrap: anywhere;
+}
+
+.footerTitle {
+  margin-bottom: var(--space-3);
+  font-family: var(--font-ui);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  color: var(--color-alba);
 }
 
 .footer a:focus-visible {
@@ -349,10 +324,310 @@
 }
 
 .small {
+  padding-top: var(--space-5);
+  border-top: 1px solid color-mix(in srgb, var(--color-niebla) 16%, transparent);
   font-size: var(--text-xs);
-  opacity: 0.8;
+  color: color-mix(in srgb, var(--color-niebla) 78%, transparent);
 }
 
 .heroPlay {
   margin-top: var(--space-5);
+}
+
+/* Cifras: una franja sobria bajo la escena */
+.facts {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: var(--space-7) var(--space-5) 0;
+}
+
+.factList {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-5) var(--space-4);
+  margin: 0;
+}
+
+@media (min-width: 48rem) {
+  .factList {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.fact {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  gap: var(--space-1);
+  padding-left: var(--space-4);
+  border-left: 2px solid var(--color-alba);
+}
+
+.factValue {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-3xl);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.factLabel {
+  color: var(--text-secondary);
+}
+
+/* Formatos de clase: filas editoriales, no tarjetas */
+.formats {
+  display: grid;
+  gap: var(--space-4);
+  margin-top: var(--space-8);
+}
+
+.formatList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.format {
+  display: grid;
+  grid-template-columns: 6.5rem 1fr;
+  gap: var(--space-1) var(--space-4);
+  align-items: baseline;
+  padding: var(--space-4) 0;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+@media (min-width: 48rem) {
+  .format {
+    grid-template-columns: 7rem 14rem 1fr;
+  }
+}
+
+.formatLength {
+  grid-row: span 2;
+  white-space: nowrap;
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  color: var(--accent-text);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (min-width: 48rem) {
+  .formatLength {
+    grid-row: auto;
+  }
+}
+
+.formatName {
+  font-weight: var(--weight-semibold);
+}
+
+.formatDetail {
+  color: var(--text-secondary);
+}
+
+/* Sobre nosotros: la sala al alba junto a la historia */
+.about {
+  display: grid;
+  gap: var(--space-7);
+  max-width: 80rem;
+  margin: 0 auto;
+  padding: var(--space-9) var(--space-5) 0;
+  align-items: center;
+}
+
+@media (min-width: 60rem) {
+  .about {
+    grid-template-columns: 1.15fr 1fr;
+    gap: var(--space-8);
+  }
+}
+
+.aboutFigure {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: var(--color-noche);
+  box-shadow: var(--shadow-2);
+}
+
+.aboutFigure::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 3px;
+  background: linear-gradient(to right, transparent, var(--color-alba), transparent);
+}
+
+.aboutImage {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.aboutText {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.values {
+  display: grid;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.value {
+  display: grid;
+  gap: var(--space-1);
+  padding-left: var(--space-4);
+  border-left: 2px solid var(--border-strong);
+}
+
+.valueTitle {
+  font-family: var(--font-ui);
+  font-size: var(--text-md);
+  font-weight: var(--weight-semibold);
+}
+
+.valueLine {
+  color: var(--text-secondary);
+}
+
+/* Equipo: retratos con monograma, sin fotos de personas reales */
+.team {
+  display: grid;
+  gap: var(--space-6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 56rem) {
+  .team {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .person:nth-child(2) {
+    margin-top: var(--space-6);
+  }
+}
+
+.person {
+  --instrument: var(--color-piano);
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--space-4);
+  align-items: start;
+}
+
+.person[data-instrument='canto'] {
+  --instrument: var(--color-canto);
+}
+.person[data-instrument='guitarra'] {
+  --instrument: var(--color-guitarra);
+}
+
+.portrait {
+  display: grid;
+  place-items: center;
+  width: 4.5rem;
+  height: 4.5rem;
+  border-radius: var(--radius-full);
+  background:
+    radial-gradient(
+      circle at 50% 120%,
+      color-mix(in srgb, var(--instrument) 85%, transparent),
+      transparent 70%
+    ),
+    var(--color-noche);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--color-alba) 35%, transparent);
+  color: var(--color-niebla);
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  letter-spacing: 0.02em;
+}
+
+.personText {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.personName {
+  font-size: var(--text-lg);
+}
+
+.personRole {
+  color: var(--accent-text);
+  font-weight: var(--weight-semibold);
+  font-size: var(--text-sm);
+}
+
+.personBio {
+  color: var(--text-secondary);
+}
+
+/* Contacto */
+.contact {
+  display: grid;
+  gap: var(--space-7);
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: var(--space-9) var(--space-5) 0;
+  align-items: start;
+}
+
+@media (min-width: 56rem) {
+  .contact {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-8);
+  }
+}
+
+.contactInfo {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.contactList {
+  display: grid;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.contactList li {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--space-3);
+  align-items: start;
+}
+
+.contactList li > span {
+  display: grid;
+  gap: 2px;
+  overflow-wrap: anywhere;
+}
+
+.contactList svg {
+  color: var(--accent-text);
+  margin-top: 2px;
+}
+
+.contactList a {
+  color: var(--text-primary);
+}
+
+.contactLabel {
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+}
+
+.hour {
+  display: block;
 }

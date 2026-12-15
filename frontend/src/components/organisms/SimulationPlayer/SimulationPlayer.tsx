@@ -16,7 +16,9 @@ const reducedMotion = () =>
 
 function resolve(target: string): HTMLElement | null {
   const selector = target.startsWith('sim:') ? `[data-sim="${target.slice(4)}"]` : target;
-  return document.querySelector<HTMLElement>(selector);
+  // Si hay varios (menú lateral y cajón del celular), el que se ve.
+  const all = [...document.querySelectorAll<HTMLElement>(selector)];
+  return all.find((el) => el.getClientRects().length > 0) ?? all[0] ?? null;
 }
 
 /** Escribe como una persona en un campo controlado por React. */
@@ -107,7 +109,12 @@ export function SimulationPlayer() {
       if (s.target) {
         el = await waitFor(() => resolve(s.target!));
         if (el) {
-          el.scrollIntoView({ block: 'center', behavior: reducedMotion() ? 'auto' : 'smooth' });
+          // Una sección más alta que la pantalla se muestra desde su título.
+          const tall = el.getBoundingClientRect().height > window.innerHeight * 0.8;
+          el.scrollIntoView({
+            block: tall ? 'start' : 'center',
+            behavior: reducedMotion() ? 'auto' : 'smooth',
+          });
           setTarget(el);
           await wait(s.action === 'click' || s.action === 'type' ? 700 : 400);
         }
@@ -192,7 +199,7 @@ export function SimulationPlayer() {
 
   const current = SCRIPT[step];
   const progress = (step + 1) / SCRIPT.length;
-  const shown = target && rect ? rect : null;
+  const shown = target && rect && rect.width > 0 && rect.height > 0 ? rect : null;
 
   return (
     <>
