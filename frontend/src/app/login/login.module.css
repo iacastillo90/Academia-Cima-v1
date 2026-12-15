@@ -1,0 +1,144 @@
+.page {
+  min-height: 100vh;
+  display: grid;
+  align-items: center;
+  padding: var(--space-7) var(--space-5);
+}
+
+.layout {
+  display: grid;
+  gap: var(--space-7);
+  width: 100%;
+  max-width: 64rem;
+  margin: 0 auto;
+}
+
+@media (min-width: 56rem) {
+  .layout {
+    grid-template-columns: 1.1fr 1fr;
+    align-items: center;
+  }
+}
+
+.intro {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.brand {
+  color: color-mix(in srgb, var(--color-niebla) 82%, transparent);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0.04em;
+  text-decoration: none;
+}
+
+.brand:focus-visible {
+  outline-color: var(--color-alba);
+}
+
+.title {
+  font-size: var(--text-display);
+  font-weight: var(--weight-regular);
+  font-variation-settings: 'opsz' 144;
+  letter-spacing: -0.01em;
+}
+
+.lead {
+  color: color-mix(in srgb, var(--color-niebla) 82%, transparent);
+  font-size: var(--text-lg);
+}
+
+/* El panel pertenece al mundo de trabajo: sólido, sin vidrio (D-015). */
+.panel {
+  display: grid;
+  gap: var(--space-5);
+  padding: var(--space-6) var(--space-5);
+  border-radius: var(--radius-lg);
+  background: var(--surface-raised);
+  color: var(--text-primary);
+  box-shadow: var(--shadow-2);
+}
+
+@media (min-width: 40rem) {
+  .panel {
+    padding: var(--space-6);
+  }
+}
+
+.panelTitle {
+  font-size: var(--text-xl);
+}
+
+.form {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.primaryLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--control-height);
+  padding: 0 var(--space-5);
+  border: 1px solid var(--color-alba-tinta);
+  border-radius: var(--radius-full);
+  background: var(--accent);
+  color: var(--accent-contrast);
+  font-weight: var(--weight-semibold);
+  text-decoration: none;
+}
+
+.accounts {
+  border-top: 1px solid var(--border-subtle);
+  padding-top: var(--space-4);
+}
+
+.accounts summary {
+  cursor: pointer;
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+}
+
+.accountsNote {
+  margin-top: var(--space-3);
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+}
+
+.accountList {
+  display: grid;
+  margin: var(--space-3) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.account {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-2) 0;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.accountWho {
+  display: grid;
+  line-height: var(--leading-tight);
+}
+
+.accountName {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+}
+
+.accountSummary {
+  color: var(--text-secondary);
+  font-size: var(--text-xs);
+}
