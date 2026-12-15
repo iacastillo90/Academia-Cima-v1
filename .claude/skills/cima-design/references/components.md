@@ -29,7 +29,7 @@ Ubicación (D-014): `frontend/src/components/{atoms,molecules,organisms,template
 
 **StudentCard** (`molecules/StudentCard`): avatar, nombre, instrumento (acento sutil), nivel, asistencia y, si aplica, la marca "necesita apoyo" en `brasa-tinta`. No es una rejilla de tarjetas idénticas: en listas se usa como fila.
 
-**Toast** (`molecules/Toast`): confirmación breve ("Asistencia guardada"). Entra subiendo 8 px en 250 ms, se va solo a los 4 s, se puede cerrar con teclado. Anunciado con `role="status"`.
+**Toast** (`molecules/Toast`): confirmación breve ("Asistencia guardada"). Entra subiendo 8 px en 250 ms, se va solo a los 4 s, se puede cerrar con teclado. Se anuncia con `announce()` (`src/lib/announce.ts`), que escribe en la región viva fija del layout; el toast no lleva `role="status"` propio.
 
 ## Organismos y plantillas (a partir de H1)
 
