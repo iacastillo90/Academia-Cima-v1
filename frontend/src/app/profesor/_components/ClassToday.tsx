@@ -310,6 +310,8 @@ export function ClassToday() {
               ref={fileInput}
               id="partitura"
               type="file"
+              aria-label="Partitura en PDF"
+              tabIndex={-1}
               accept="application/pdf"
               className="visually-hidden"
               onChange={(e) => {
