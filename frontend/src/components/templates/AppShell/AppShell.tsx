@@ -63,7 +63,10 @@ export function AppShell({ nav, userName, roleLabel, onLogout, children }: AppSh
         </nav>
       </header>
       <main id="contenido" className={styles.main} tabIndex={-1}>
-        {children}
+        {/* Al cambiar de sección la vista sube suave: la luz sube, nunca rebota */}
+        <div key={pathname} className={styles.view}>
+          {children}
+        </div>
       </main>
     </div>
   );

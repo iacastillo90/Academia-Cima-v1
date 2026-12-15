@@ -159,3 +159,20 @@
     padding: 0;
   }
 }
+
+.view {
+  animation: rise var(--dur-vista) var(--ease-ascenso);
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@media print {
+  .view {
+    animation: none;
+  }
+}
