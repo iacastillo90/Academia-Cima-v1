@@ -2,6 +2,7 @@
  * Sirve el sitio estático de out/ (D-022) en el puerto de este worktree.
  * `next start` no funciona con `output: 'export'`; esto lo reemplaza sin dependencias.
  * Orden del puerto: PORT de la terminal → PORT de frontend/.env → 3000.
+ * Si ese puerto está ocupado, prueba los siguientes y muestra la dirección que quedó.
  */
 import { createReadStream, existsSync, readFileSync, statSync } from 'node:fs';
 import { createServer } from 'node:http';
@@ -37,7 +38,13 @@ const TYPES = {
 };
 
 function resolveFile(urlPath) {
-  const clean = normalize(decodeURIComponent(urlPath.split('?')[0])).replace(/^(\.\.[/\\])+/, '');
+  let path;
+  try {
+    path = decodeURIComponent(urlPath.split('?')[0]);
+  } catch {
+    return null;
+  }
+  const clean = normalize(path).replace(/^(\.\.[/\\])+/, '');
   const base = join(outDir, clean);
   if (!base.startsWith(outDir)) return null;
   for (const candidate of [base, `${base}.html`, join(base, 'index.html')]) {
@@ -46,13 +53,35 @@ function resolveFile(urlPath) {
   return null;
 }
 
-createServer((req, res) => {
+const server = createServer((req, res) => {
   const file = resolveFile(req.url ?? '/');
   const target = file ?? join(outDir, '404.html');
   res.writeHead(file ? 200 : 404, {
     'Content-Type': TYPES[extname(target)] ?? 'application/octet-stream',
   });
   createReadStream(target).pipe(res);
-}).listen(port, () => {
-  console.log(`Demo de CIMA en http://localhost:${port}`);
 });
+
+const MAX_TRIES = 20;
+let current = port;
+
+server.on('error', (error) => {
+  if (error.code === 'EADDRINUSE' && current < port + MAX_TRIES) {
+    console.log(`El puerto ${current} está ocupado; pruebo el ${current + 1}.`);
+    current += 1;
+    server.listen(current);
+    return;
+  }
+  console.error(
+    error.code === 'EADDRINUSE'
+      ? `Los puertos ${port} a ${current} están ocupados. Prueba con otro: PORT=4000 npm run start`
+      : error.message,
+  );
+  process.exit(1);
+});
+
+server.on('listening', () => {
+  console.log(`\nDemo de CIMA lista: abre http://localhost:${current}\n`);
+});
+
+server.listen(current);
