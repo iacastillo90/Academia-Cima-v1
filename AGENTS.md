@@ -119,7 +119,8 @@ Ajusta la estructura si hay una razón, pero propónla antes.
 - Crece con asistencia, tareas entregadas y práctica: `brotando → floreciendo → radiante`.
 - `latente` **no** es el último paso: es un estado de pérdida de brillo al que se puede caer desde cualquier nivel si baja el ritmo.
 - Se restaura con una **misión breve**. Nunca muere ni castiga: gracia en vez de castigo.
-- Implementación: store con Zustand (`frontend/src/stores/avatar.ts`). El backend calcula la energía; el frontend solo la refleja con animación (Rive, cargado solo en cliente, con SVG estático de respaldo; ligero en celular).
+- Implementación: store con Zustand (`frontend/src/stores/avatar.ts`). El backend calcula la energía; el frontend solo la refleja con animación.
+- Animación (D-025): en vistas protagonistas (`size >= 64` o `alive`) un lienzo 4D propio en cliente (`components/atoms/Avatar/Avatar4DCanvas.tsx`: profundidad, anillos, luz que sube y respuesta al cursor o al toque); en listas compactas, como la tarjeta de estudiante, el SVG volumétrico ligero. Rive queda para después de la demo.
 - Respeta `prefers-reduced-motion`.
 
 ## 6. Reportes con IA
