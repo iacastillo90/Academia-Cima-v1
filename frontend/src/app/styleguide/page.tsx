@@ -270,8 +270,8 @@ export default function StyleguidePage() {
             </li>
           </ul>
           <p className={styles.small}>
-            Versión estática: respaldo del Rive que llega en H3. Latente es una capa sobre la etapa;
-            nunca retrocede (D-016).
+            En tamaño grande, el lienzo 4D que responde al cursor; en listas, el SVG ligero (D-025).
+            Latente es una capa sobre la etapa; nunca retrocede (D-016).
           </p>
         </section>
 

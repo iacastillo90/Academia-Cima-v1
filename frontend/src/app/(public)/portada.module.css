@@ -57,18 +57,23 @@
   z-index: 0;
 }
 
-/* Vidrio cálido: solo aquí, sobre la escena 3D (D-015) */
+/* Vidrio cálido: solo aquí, sobre la escena del hero (D-015) */
 .heroText {
   position: relative;
   z-index: 1;
   display: grid;
   gap: var(--space-5);
-  max-width: 40rem;
-  padding: var(--space-5);
+  max-width: 42rem;
+  padding: var(--space-6);
   border-radius: var(--radius-lg);
-  background: color-mix(in srgb, var(--color-noche) 45%, transparent);
-  backdrop-filter: blur(10px);
-  border: 1px solid color-mix(in srgb, var(--color-alba) 18%, transparent);
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--color-noche) 54%, transparent),
+    color-mix(in srgb, var(--color-noche) 36%, transparent)
+  );
+  backdrop-filter: blur(14px);
+  border: 1px solid color-mix(in srgb, var(--color-alba) 28%, transparent);
+  box-shadow: 0 24px 64px rgb(20 19 26 / 35%);
 }
 
 .heroTitle {
@@ -126,84 +131,10 @@
   font-size: var(--text-lg);
 }
 
-/* Ruta de 9 niveles: un ascenso, la cima arriba */
-.route {
-  display: grid;
-  gap: var(--space-2);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.step {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  align-items: center;
-  gap: var(--space-4);
-  /* Cada tramo se corre un poco: la línea sube en diagonal */
-  margin-left: calc((var(--step) - 1) * min(3.5vw, var(--space-6)));
-  /* Los tramos por venir quedan en segundo plano, pero siempre legibles (AA) */
-  color: var(--text-secondary);
-  transition:
-    color var(--dur-vista) var(--ease-ascenso),
-    transform var(--dur-vista) var(--ease-ascenso);
-  transform: translateY(6px);
-}
-
-.step[data-lit] {
-  color: var(--text-primary);
-  transform: none;
-}
-
-.stepNumber {
-  display: grid;
-  place-items: center;
-  width: 2.5rem;
-  height: 2.5rem;
-  border: 1px dashed var(--border-strong);
-  border-radius: var(--radius-full);
-  font-family: var(--font-display);
-  font-size: var(--text-lg);
-  font-variant-numeric: tabular-nums;
-  transition:
-    background-color var(--dur-vista) var(--ease-ascenso),
-    border-color var(--dur-vista) var(--ease-ascenso),
-    box-shadow var(--dur-vista) var(--ease-ascenso);
-}
-
-.step[data-lit] .stepNumber {
-  border-style: solid;
-  border-color: var(--color-alba-tinta);
-  background: var(--color-alba);
-  color: var(--color-noche);
-  box-shadow: 0 0 0 6px color-mix(in srgb, var(--color-alba) 18%, transparent);
-}
-
-.stepBody {
-  display: grid;
-}
-
-.stepName {
-  font-weight: var(--weight-semibold);
-}
-
-.stepLine {
-  color: var(--text-secondary);
-  font-size: var(--text-sm);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .step,
-  .stepNumber {
-    transition: none;
-    transform: none;
-  }
-}
-
-/* Testimonios */
+/* Testimonios: composición asimétrica luminosa */
 .testimonials {
   display: grid;
-  gap: var(--space-6);
+  gap: var(--space-5);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -211,14 +142,30 @@
 
 @media (min-width: 56rem) {
   .testimonials {
-    grid-template-columns: 1.3fr 1fr 1fr;
+    grid-template-columns: 1.35fr 1fr 1fr;
+    align-items: stretch;
   }
 }
 
 .testimonial {
   display: grid;
-  align-content: start;
-  gap: var(--space-3);
+  align-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-5);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-raised);
+  box-shadow: var(--shadow-1);
+}
+
+.testimonial:first-child {
+  border-color: color-mix(in srgb, var(--color-alba) 45%, transparent);
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--color-alba) 16%, var(--surface-raised)),
+    var(--surface-raised)
+  );
+  box-shadow: var(--shadow-2);
 }
 
 .quote {
@@ -234,8 +181,9 @@
 }
 
 .who {
-  color: var(--text-secondary);
+  color: var(--accent-text);
   font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
 }
 
 /* El alba: donde termina la ruta y espera la clase de prueba */
@@ -245,11 +193,18 @@
   gap: var(--space-4);
   margin-top: var(--space-9);
   padding: var(--space-9) max(var(--space-5), calc((100vw - 72rem) / 2 + var(--space-5)));
-  background: linear-gradient(
-    to bottom,
-    var(--surface-base),
-    color-mix(in srgb, var(--color-alba) 38%, var(--surface-base))
-  );
+  background:
+    radial-gradient(
+      90% 90% at 80% 100%,
+      color-mix(in srgb, var(--color-alba) 42%, transparent),
+      transparent 70%
+    ),
+    linear-gradient(
+      to bottom,
+      var(--surface-base),
+      color-mix(in srgb, var(--color-alba) 28%, var(--surface-base))
+    );
+  border-top: 1px solid color-mix(in srgb, var(--color-alba) 28%, transparent);
 }
 
 .dawnTitle {
@@ -334,11 +289,11 @@
   margin-top: var(--space-5);
 }
 
-/* Cifras: una franja sobria bajo la escena */
+/* Cifras: franja luminosa y editorial sobre superficie elevada */
 .facts {
   max-width: 72rem;
-  margin: 0 auto;
-  padding: var(--space-7) var(--space-5) 0;
+  margin: var(--space-6) auto 0;
+  padding: 0 var(--space-5);
 }
 
 .factList {
@@ -346,6 +301,11 @@
   grid-template-columns: repeat(2, 1fr);
   gap: var(--space-5) var(--space-4);
   margin: 0;
+  padding: var(--space-6);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-raised);
+  box-shadow: var(--shadow-2);
 }
 
 @media (min-width: 48rem) {
@@ -360,7 +320,7 @@
   justify-content: flex-end;
   gap: var(--space-1);
   padding-left: var(--space-4);
-  border-left: 2px solid var(--color-alba);
+  border-left: 3px solid var(--color-alba);
 }
 
 .factValue {
@@ -499,10 +459,10 @@
   color: var(--text-secondary);
 }
 
-/* Equipo: retratos con monograma, sin fotos de personas reales */
+/* Equipo: retratos editoriales luminosos con acento del instrumento */
 .team {
   display: grid;
-  gap: var(--space-6);
+  gap: var(--space-5);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -511,18 +471,32 @@
 @media (min-width: 56rem) {
   .team {
     grid-template-columns: repeat(3, 1fr);
+    align-items: start;
   }
   .person:nth-child(2) {
-    margin-top: var(--space-6);
+    margin-top: var(--space-5);
   }
 }
 
 .person {
-  --instrument: var(--color-piano);
+  --instrument: var(--color-alba);
   display: grid;
   grid-template-columns: auto 1fr;
   gap: var(--space-4);
   align-items: start;
+  padding: var(--space-5);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-raised);
+  box-shadow: var(--shadow-1);
+  transition:
+    transform var(--dur-ui) var(--ease-ascenso),
+    box-shadow var(--dur-ui) var(--ease-ascenso);
+}
+
+.person:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-2);
 }
 
 .person[data-instrument='canto'] {
@@ -533,23 +507,23 @@
 }
 
 .portrait {
-  display: grid;
-  place-items: center;
-  width: 4.5rem;
-  height: 4.5rem;
+  display: block;
+  width: 5.5rem;
+  height: 5.5rem;
   border-radius: var(--radius-full);
-  background:
-    radial-gradient(
-      circle at 50% 120%,
-      color-mix(in srgb, var(--instrument) 85%, transparent),
-      transparent 70%
-    ),
-    var(--color-noche);
-  box-shadow: 0 0 0 1px color-mix(in srgb, var(--color-alba) 35%, transparent);
-  color: var(--color-niebla);
-  font-family: var(--font-display);
-  font-size: var(--text-xl);
-  letter-spacing: 0.02em;
+  object-fit: cover;
+  object-position: center 20%;
+  border: 3px solid color-mix(in srgb, var(--instrument) 75%, var(--color-alba));
+  box-shadow: 0 6px 18px color-mix(in srgb, var(--instrument) 26%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .person {
+    transition: none;
+  }
+  .person:hover {
+    transform: none;
+  }
 }
 
 .personText {

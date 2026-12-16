@@ -12,8 +12,11 @@
   padding: var(--space-6);
   overflow: hidden;
   border-radius: var(--radius-lg);
-  background: linear-gradient(to top, var(--color-noche), var(--color-piedra));
+  background:
+    radial-gradient(60% 100% at 15% 50%, rgb(242 185 75 / 22%), transparent 70%),
+    linear-gradient(135deg, #211f2b, #342b3d);
   color: var(--color-niebla);
+  box-shadow: var(--shadow-2);
   isolation: isolate;
 }
 

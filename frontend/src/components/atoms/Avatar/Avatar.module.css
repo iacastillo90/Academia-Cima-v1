@@ -1,41 +1,53 @@
+.stage4d {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  transform-style: preserve-3d;
+  transition: transform var(--dur-ui) var(--ease-ascenso);
+}
+
+.stage4d:hover {
+  transform: scale(1.03);
+}
+
+.stage4d:active {
+  transform: scale(0.98);
+}
+
+.canvas4d {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
 .avatar {
   display: block;
   overflow: visible;
   --avatar-light: var(--color-alba);
+  --avatar-core-hi: #fff6dc;
+  --avatar-core-lo: #c98624;
   --avatar-leaf: var(--color-musgo);
+  --avatar-petal-hi: #a9ce9f;
   --pace: 1;
 }
 
-.halo {
-  fill: var(--avatar-light);
-  opacity: 0.18;
-  transform-origin: 50px 50px;
+.floreciendo,
+.radiante {
+  --avatar-leaf: #e5934c;
+  --avatar-petal-hi: #ffe3a8;
 }
 
-/* La luz vuelve despacio (D-016): al salir de latente, el color sube en vez de saltar */
-.halo,
-.petal,
-.core,
-.mote {
-  transition:
-    fill var(--dur-celebracion) var(--ease-ascenso),
-    opacity var(--dur-celebracion) var(--ease-ascenso);
+.halo {
+  opacity: 0.7;
+  transform-origin: 50px 50px;
 }
 
 .petal {
-  fill: var(--avatar-leaf);
-  opacity: 0.85;
+  opacity: 0.92;
   transform-origin: 50px 50px;
-}
-
-.floreciendo .petal,
-.radiante .petal {
-  fill: var(--avatar-light);
-  opacity: 0.55;
-}
-
-.core {
-  fill: var(--avatar-light);
 }
 
 .stem {
@@ -45,71 +57,23 @@
   stroke-linecap: round;
 }
 
-.eyes ellipse {
-  fill: var(--color-noche);
-  transform-box: fill-box;
-  transform-origin: center;
-}
-
-.smile,
-.sleepy path {
-  fill: none;
-  stroke: var(--color-noche);
-  stroke-width: 1.4;
-  stroke-linecap: round;
-}
-
-.mote {
-  fill: var(--avatar-light);
-  opacity: 0;
-}
-
 .breath {
   transform-origin: 50px 50px;
   animation: breathe calc(var(--dur-respiro) * var(--pace)) var(--ease-respiro) infinite;
 }
 
-/* Vida completa: pétalos que se mecen, luz que sube, parpadeo */
-.alive .petal {
-  animation: sway calc(3.6s * var(--pace)) var(--ease-respiro) infinite alternate;
-  animation-delay: calc(var(--i) * -0.45s);
-}
-
-.alive.radiante .ring {
-  transform-origin: 50px 50px;
-  animation: turn calc(48s * var(--pace)) linear infinite;
-}
-
-.alive.radiante .halo {
-  animation: glow calc(var(--dur-respiro) * var(--pace)) var(--ease-respiro) infinite;
-}
-
-.alive .core {
-  animation: pulse calc(var(--dur-respiro) * var(--pace)) var(--ease-respiro) infinite;
-}
-
-.alive .eyes ellipse {
-  animation: blink 6s linear infinite;
-}
-
-.alive .eyes ellipse + ellipse {
-  animation-delay: 0.04s;
-}
-
-.alive .mote {
-  animation: rise calc(5.2s * var(--pace)) var(--ease-ascenso) infinite;
-  animation-delay: calc(var(--i) * -0.9s);
-}
-
 /* Latente: pierde brillo desde cualquier etapa, se mueve más lento; nunca gris muerto */
 .latent {
   --avatar-light: var(--color-latente);
-  --avatar-leaf: var(--color-latente);
+  --avatar-core-hi: #e2dce9;
+  --avatar-core-lo: #6f6880;
+  --avatar-leaf: #857e96;
+  --avatar-petal-hi: #c1bad0;
   --pace: 1.6;
 }
 
 .latent .halo {
-  opacity: 0.08;
+  opacity: 0.25;
 }
 
 @keyframes breathe {
@@ -118,75 +82,15 @@
   }
 }
 
-@keyframes sway {
-  from {
-    transform: rotate(-5deg);
-  }
-  to {
-    transform: rotate(5deg);
-  }
-}
-
-@keyframes turn {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-@keyframes glow {
-  50% {
-    opacity: 0.3;
-    transform: scale(1.08);
-  }
-}
-
-@keyframes pulse {
-  50% {
-    filter: brightness(1.12);
-  }
-}
-
-@keyframes blink {
-  0%,
-  92%,
-  100% {
-    transform: scaleY(1);
-  }
-  95% {
-    transform: scaleY(0.12);
-  }
-}
-
-/* La luz sube y se apaga arriba: nunca rebota */
-@keyframes rise {
-  0% {
-    opacity: 0;
-    transform: translateY(0);
-  }
-  25% {
-    opacity: 0.9;
-  }
-  100% {
-    opacity: 0;
-    transform: translateY(-46px);
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .breath,
-  .alive .petal,
-  .alive .ring,
-  .alive .halo,
-  .alive .core,
-  .alive .eyes ellipse,
-  .alive .mote {
-    animation: none;
-  }
-
-  .halo,
-  .petal,
-  .core,
-  .mote {
+  .stage4d {
     transition: none;
+  }
+  .stage4d:hover,
+  .stage4d:active {
+    transform: none;
+  }
+  .breath {
+    animation: none;
   }
 }

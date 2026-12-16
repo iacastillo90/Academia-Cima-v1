@@ -11,6 +11,10 @@
 - El backend calcula la energía y la etapa con reglas explícitas (asistencia, tareas entregadas, minutos de práctica en 14 días) en `backend/app/services/avatar.py`. Los umbrales se fijan en H3.
 - El frontend solo refleja el estado: store Zustand en `frontend/src/stores/avatar.ts`.
 
+## Implementación en la demo (D-025)
+
+En vistas protagonistas el avatar es un lienzo 4D propio (`Avatar4DCanvas`); en listas compactas, el SVG volumétrico. Las entradas de abajo siguen siendo el contrato para cuando llegue Rive.
+
 ## Entradas de la máquina de estados de Rive
 
 | Entrada | Tipo | Valores |

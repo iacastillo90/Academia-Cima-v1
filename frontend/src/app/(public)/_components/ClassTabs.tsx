@@ -1,11 +1,10 @@
 'use client';
 
 import { useRef, useState, type KeyboardEvent } from 'react';
-import { InstrumentMark } from '@/components/atoms/InstrumentMark/InstrumentMark';
 import { CLASSES } from '@/lib/demo/academy';
 import styles from './ClassTabs.module.css';
 
-/** Qué se enseña en cada instrumento: pestañas con foto, temario, edades y profesor. */
+/** Qué se enseña en cada instrumento: pestañas con foto 4K, temario, edades y profesor. */
 export function ClassTabs() {
   const [active, setActive] = useState(0);
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
@@ -46,7 +45,15 @@ export function ClassTabs() {
             onClick={() => setActive(i)}
             onKeyDown={onKeyDown}
           >
-            <InstrumentMark instrument={c.id} size={40} />
+            {/* eslint-disable-next-line @next/next/no-img-element -- exportación estática */}
+            <img
+              src={`${c.image}-640.webp`}
+              alt=""
+              width={48}
+              height={48}
+              className={styles.thumb}
+              aria-hidden="true"
+            />
             <span>{c.name}</span>
           </button>
         ))}
@@ -67,14 +74,14 @@ export function ClassTabs() {
             <picture>
               <source
                 type="image/webp"
-                srcSet={`${c.image}-640.webp 640w, ${c.image}.webp 1200w`}
-                sizes="(min-width: 60rem) 34rem, 100vw"
+                srcSet={`${c.image}-640.webp 640w, ${c.image}.webp 1600w, ${c.image}-4k.webp 3200w`}
+                sizes="(min-width: 60rem) 40rem, 100vw"
               />
               <img
                 src={`${c.image}.webp`}
                 alt={c.imageAlt}
-                width={1200}
-                height={900}
+                width={1600}
+                height={1200}
                 loading="lazy"
                 decoding="async"
                 className={styles.image}

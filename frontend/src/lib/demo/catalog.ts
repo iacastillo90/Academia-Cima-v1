@@ -20,16 +20,97 @@ export const INSTRUMENT_NAME: Record<Instrument, string> = {
   bateria: 'Batería',
 };
 
-export const LEVELS: readonly { number: number; name: string; line: string }[] = [
-  { number: 1, name: 'Primeros pasos', line: 'Postura, sonido y pulso.' },
-  { number: 2, name: 'Pulso firme', line: 'Ritmo básico y lectura de figuras.' },
-  { number: 3, name: 'Primeras canciones', line: 'Piezas completas de principio a fin.' },
-  { number: 4, name: 'Lectura', line: 'Partituras y cifrados sin miedo.' },
-  { number: 5, name: 'Ensamble', line: 'Tocar con otros y escucharse.' },
-  { number: 6, name: 'Repertorio', line: 'Estilos y canciones más exigentes.' },
-  { number: 7, name: 'Expresión', line: 'Dinámica, fraseo e interpretación propia.' },
-  { number: 8, name: 'Escenario', line: 'Tocar en vivo con un equipo.' },
-  { number: 9, name: 'Cumbre', line: 'Liderar, enseñar y crear.' },
+export interface RouteLevel {
+  number: number;
+  name: string;
+  line: string;
+  detail: string;
+  image: string;
+  imageAlt: string;
+}
+
+export const LEVELS: readonly RouteLevel[] = [
+  {
+    number: 1,
+    name: 'Primeros pasos',
+    line: 'Postura, sonido y pulso.',
+    detail:
+      'Te sientas frente al instrumento sin afán. Aprendes a producir un sonido limpio, cuidar tu postura y sentir el pulso desde el primer día.',
+    image: '/assets/img/ruta-1.webp',
+    imageAlt: 'Piano de cola junto a un ventanal soleado en la sala de inicio de la academia.',
+  },
+  {
+    number: 2,
+    name: 'Pulso firme',
+    line: 'Ritmo básico y lectura de figuras.',
+    detail:
+      'El cuerpo empieza a llevar el tiempo con seguridad. Practicas acentos, subdivisiones simples y coordinación entre manos y pies.',
+    image: '/assets/img/ruta-2.webp',
+    imageAlt: 'Batería acústica de madera cobriza con platillos bajo la luz de la mañana.',
+  },
+  {
+    number: 3,
+    name: 'Primeras canciones',
+    line: 'Piezas completas de principio a fin.',
+    detail:
+      'Dejas atrás los ejercicios sueltos y tocas tu primera canción completa con inicio, desarrollo y cierre frente a tu profe.',
+    image: '/assets/img/ruta-3.webp',
+    imageAlt: 'Guitarra acústica de madera clara lista en su soporte junto a plantas verdes.',
+  },
+  {
+    number: 4,
+    name: 'Lectura',
+    line: 'Partituras y cifrados sin miedo.',
+    detail:
+      'Descifras partituras, tablaturas y cifrados de acordes con soltura para aprender canciones nuevas por tu cuenta en casa.',
+    image: '/assets/img/ruta-4.webp',
+    imageAlt: 'Partitura abierta sobre el atril de madera de un piano vertical iluminado.',
+  },
+  {
+    number: 5,
+    name: 'Ensamble',
+    line: 'Tocar con otros y escucharse.',
+    detail:
+      'Entras a la sala grupal los sábados: aprendes a escuchar el bajo, la batería y las voces para construir música en equipo.',
+    image: '/assets/img/ruta-5.webp',
+    imageAlt: 'Salón de ensamble soleado con piano, guitarra, micrófono de estudio y batería.',
+  },
+  {
+    number: 6,
+    name: 'Repertorio',
+    line: 'Estilos y canciones más exigentes.',
+    detail:
+      'Exploras géneros latinos, pop, rock o clásico con arreglos propios, cambios de matiz y pasajes de mayor exigencia técnica.',
+    image: '/assets/img/ruta-6.webp',
+    imageAlt: 'Manos tocando acordes sobre una guitarra acústica en el estudio de ensayo.',
+  },
+  {
+    number: 7,
+    name: 'Expresión',
+    line: 'Dinámica, fraseo e interpretación propia.',
+    detail:
+      'La técnica se vuelve voz propia: controlas intensidades, silencios y respiraciones para contar una historia con lo que interpretas.',
+    image: '/assets/img/ruta-7.webp',
+    imageAlt: 'Micrófono dorado de estudio bañado por rayos de sol entre paneles de madera.',
+  },
+  {
+    number: 8,
+    name: 'Escenario',
+    line: 'Tocar en vivo con un equipo.',
+    detail:
+      'Preparas sonido, pruebas de micrófono y presencia escénica para presentar tu repertorio en vivo en las muestras abiertas de CIMA.',
+    image: '/assets/img/ruta-8.webp',
+    imageAlt: 'Micrófono de condensador con filtro antipop frente al ventanal del estudio.',
+  },
+  {
+    number: 9,
+    name: 'Cumbre',
+    line: 'Liderar, enseñar y crear.',
+    detail:
+      'Arreglas canciones para tu banda, compones tus propias ideas y acompañas a quienes apenas dan sus primeros pasos en la academia.',
+    image: '/assets/img/ruta-9.webp',
+    imageAlt: 'Cumbre montañosa iluminada sobre un mar de nubes al amanecer.',
+  },
 ];
 
 /** 4 materias × 3 habilidades (nombres provisionales, D-020). */

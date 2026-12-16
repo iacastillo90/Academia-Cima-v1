@@ -1,37 +1,8 @@
 'use client';
 
-import dynamic from 'next/dynamic';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
+import { HeroAtmosphere } from './HeroAtmosphere';
 import styles from './HeroScene.module.css';
-
-const MountainScene = dynamic(() => import('./MountainScene'), { ssr: false });
-
-const VIDEO = '/assets/video/portada-monte';
-const POSTER = `${VIDEO}.jpg`;
-
-type Mode = 'pending' | '3d' | 'video' | 'still';
-
-/**
- * Elige cómo mostrar el monte:
- * - 3D cuando hay WebGL y un equipo con margen.
- * - Video en bucle cuando no hay WebGL, el equipo es modesto o el 3D no va fluido.
- * - Imagen fija con movimiento reducido o ahorro de datos.
- */
-function pickMode(): Mode {
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return 'still';
-  const nav = navigator as Navigator & {
-    deviceMemory?: number;
-    connection?: { saveData?: boolean };
-  };
-  if (nav.connection?.saveData) return 'still';
-  if ((nav.hardwareConcurrency ?? 4) <= 2 || (nav.deviceMemory ?? 4) <= 2) return 'video';
-  try {
-    const canvas = document.createElement('canvas');
-    return canvas.getContext('webgl2') || canvas.getContext('webgl') ? '3d' : 'video';
-  } catch {
-    return 'video';
-  }
-}
 
 export interface HeroSceneProps {
   /** El elemento cuya salida de la vista marca el final del ascenso. */
@@ -39,53 +10,88 @@ export interface HeroSceneProps {
 }
 
 /**
- * Capa del monte en el hero. Llega después del contenido (carga diferida) y encima del
- * respaldo de niebla en CSS, que es lo que se ve mientras carga.
+ * Fondo interactivo instantáneo del hero:
+ * - Imagen 4K del monte al amanecer visible en el primer cuadro (sin demoras de carga).
+ * - Paralaje 3D suave al mover el cursor y apertura de niebla al hacer scroll.
+ * - Atmósfera viva en Canvas con rayos solares y partículas de luz ascendentes.
  */
 export function HeroScene({ heroId }: HeroSceneProps) {
-  const [mode, setMode] = useState<Mode>('pending');
+  const layerRef = useRef<HTMLDivElement>(null);
   const progress = useRef(0);
+  const pointer = useRef({ x: 0, y: 0, tx: 0, ty: 0 });
 
   useEffect(() => {
-    // Primero el contenido; el monte cuando el navegador esté libre.
-    const idle = window.requestIdleCallback ?? ((cb: () => void) => window.setTimeout(cb, 300));
-    idle(() => setMode(pickMode()));
-  }, []);
-
-  useEffect(() => {
-    if (mode !== '3d') return;
     const hero = document.getElementById(heroId);
     if (!hero) return;
+
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const updateParallax = () => {
+      const layer = layerRef.current;
+      if (!layer || reduced) return;
+      const p = progress.current;
+      const dx = -pointer.current.tx * 14;
+      const dy = -pointer.current.ty * 10 - p * 22;
+      const scale = 1.06 + p * 0.06;
+      layer.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0) scale(${scale.toFixed(3)})`;
+    };
+
     const onScroll = () => {
       const height = hero.offsetHeight || 1;
       progress.current = Math.min(1, Math.max(0, window.scrollY / height));
+      updateParallax();
     };
+
+    const onMove = (e: PointerEvent) => {
+      const rect = hero.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      pointer.current.tx = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+      pointer.current.ty = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+      updateParallax();
+    };
+
+    const onLeave = () => {
+      pointer.current.tx = 0;
+      pointer.current.ty = 0;
+      updateParallax();
+    };
+
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, [mode, heroId]);
+    if (!reduced) {
+      hero.addEventListener('pointermove', onMove, { passive: true });
+      hero.addEventListener('pointerleave', onLeave, { passive: true });
+    }
 
-  if (mode === '3d') return <MountainScene progress={progress} onSlow={() => setMode('video')} />;
-  if (mode === 'video') {
-    return (
-      <video
-        className={styles.media}
-        autoPlay
-        muted
-        loop
-        playsInline
-        preload="auto"
-        poster={POSTER}
-        data-hero-media="video"
-      >
-        <source src={`${VIDEO}.webm`} type="video/webm" />
-        <source src={`${VIDEO}.mp4`} type="video/mp4" />
-      </video>
-    );
-  }
-  if (mode === 'still') {
-    // eslint-disable-next-line @next/next/no-img-element -- exportación estática, sin optimizador
-    return <img className={styles.media} src={POSTER} alt="" data-hero-media="still" />;
-  }
-  return null;
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      hero.removeEventListener('pointermove', onMove);
+      hero.removeEventListener('pointerleave', onLeave);
+    };
+  }, [heroId]);
+
+  return (
+    <div className={styles.stage} data-hero-media="interactive-4k">
+      <div ref={layerRef} className={styles.backdropLayer}>
+        <picture>
+          <source
+            type="image/webp"
+            srcSet="/assets/img/hero-monte.webp 1920w, /assets/img/hero-monte-4k.webp 3840w"
+            sizes="100vw"
+          />
+          <img
+            className={styles.media}
+            src="/assets/img/hero-monte.webp"
+            alt=""
+            width={3840}
+            height={2160}
+            fetchPriority="high"
+            decoding="async"
+          />
+        </picture>
+      </div>
+      <div className={styles.scrim} aria-hidden="true" />
+      <HeroAtmosphere progress={progress} pointer={pointer} />
+    </div>
+  );
 }
