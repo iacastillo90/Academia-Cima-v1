@@ -4,34 +4,34 @@
  */
 
 :root {
-  /* Color base (D-010, en validación en H0) */
-  --color-niebla: #f4f1ec;
+  /* Color base (luminoso y cálido) */
+  --color-niebla: #faf7f2;
   --color-piedra: #2b2a33;
   --color-noche: #14131a;
-  --color-alba: #e8b65a;
-  --color-brasa: #c8643b;
+  --color-alba: #f2b94b;
+  --color-brasa: #d96b40;
   --color-cielo: #b9cbd9;
-  --color-musgo: #5e7a5a;
+  --color-musgo: #52824e;
   --color-latente: #9a93a8;
 
   /* Variantes para texto sobre fondo claro (AA ≥ 4,5:1 sobre niebla) */
   --color-alba-tinta: #8a5a12;
   --color-brasa-tinta: #9e4a2a;
-  --color-musgo-tinta: #4a6347;
-  --color-cielo-tinta: #566875;
+  --color-musgo-tinta: #3d6339;
+  --color-cielo-tinta: #506370;
   --color-latente-tinta: #6b6478;
 
   /* Acento por instrumento */
   --color-piano: #efe6d2;
   --color-piano-contra: #1c1a1f;
-  --color-canto: #e8b65a;
-  --color-guitarra: #8c6a3f;
-  --color-bateria: #b8502a;
+  --color-canto: #f2b94b;
+  --color-guitarra: #99703f;
+  --color-bateria: #c6562b;
 
   /* Roles semánticos: modo claro */
   --surface-base: var(--color-niebla);
-  --surface-raised: #fbf9f5;
-  --surface-sunken: #ebe6de;
+  --surface-raised: #ffffff;
+  --surface-sunken: #f0ebe1;
   --surface-inverse: var(--color-noche);
   --text-primary: var(--color-piedra);
   --text-secondary: #5a5863;

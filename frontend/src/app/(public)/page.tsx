@@ -102,14 +102,14 @@ export default function HomePage() {
             <picture>
               <source
                 type="image/webp"
-                srcSet="/assets/img/sala-alba-960.webp 960w, /assets/img/sala-alba.webp 1600w"
+                srcSet="/assets/img/sala-alba-960.webp 960w, /assets/img/sala-alba.webp 1920w, /assets/img/sala-alba-4k.webp 3840w"
                 sizes="(min-width: 60rem) 50vw, 100vw"
               />
               <img
                 src="/assets/img/sala-alba.webp"
-                alt="La sala de la academia al amanecer: un piano de cola, un micrófono, una guitarra y una batería frente a tres ventanales con luz dorada."
-                width={1600}
-                height={900}
+                alt="Salón luminoso de Academia CIMA bañado por el sol de la mañana: piano de cola, guitarra acústica, micrófono de condensador, batería de cobre y plantas verdes junto a tres grandes ventanales."
+                width={1920}
+                height={1080}
                 loading="lazy"
                 decoding="async"
                 className={styles.aboutImage}
@@ -146,9 +146,16 @@ export default function HomePage() {
           <ul className={styles.team}>
             {TEAM.map((person) => (
               <li key={person.name} className={styles.person} data-instrument={person.instrument}>
-                <span className={styles.portrait} aria-hidden="true">
-                  {person.initials}
-                </span>
+                {/* eslint-disable-next-line @next/next/no-img-element -- exportación estática */}
+                <img
+                  src={person.portrait}
+                  alt={`Retrato de ${person.name}, docente de ${person.role.toLowerCase()}`}
+                  width={120}
+                  height={120}
+                  loading="lazy"
+                  decoding="async"
+                  className={styles.portrait}
+                />
                 <div className={styles.personText}>
                   <h3 className={styles.personName}>{person.name}</h3>
                   <p className={styles.personRole}>{person.role}</p>

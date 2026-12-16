@@ -4,21 +4,21 @@
  */
 
 export const color = {
-  niebla: '#F4F1EC',
+  niebla: '#FAF7F2',
   piedra: '#2B2A33',
   noche: '#14131A',
-  alba: '#E8B65A',
-  brasa: '#C8643B',
+  alba: '#F2B94B',
+  brasa: '#D96B40',
   cielo: '#B9CBD9',
-  musgo: '#5E7A5A',
+  musgo: '#52824E',
   latente: '#9A93A8',
 } as const;
 
 export const instrumentColor = {
   piano: '#EFE6D2',
-  canto: '#E8B65A',
-  guitarra: '#8C6A3F',
-  bateria: '#B8502A',
+  canto: '#F2B94B',
+  guitarra: '#99703F',
+  bateria: '#C6562B',
 } as const;
 
 /** Curvas como arreglos cubic-bezier, para motion y GSAP (CustomEase). */

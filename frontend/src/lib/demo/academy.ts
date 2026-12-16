@@ -33,7 +33,7 @@ export const CLASSES: readonly InstrumentClass[] = [
     teacher: 'Laura Méndez',
     image: '/assets/img/clase-piano',
     imageAlt:
-      'Piano de cola negro con la tapa abierta, iluminado con luz cálida en una sala oscura.',
+      'Piano de cola negro junto a grandes ventanales bañados de sol de la mañana en el estudio de la academia.',
   },
   {
     id: 'canto',
@@ -50,7 +50,8 @@ export const CLASSES: readonly InstrumentClass[] = [
     ages: 'Desde los 8 años',
     teacher: 'Sofía Herrera',
     image: '/assets/img/clase-canto',
-    imageAlt: 'Micrófono de estudio en su pie, con un rayo de luz dorada detrás.',
+    imageAlt:
+      'Micrófono de condensador dorado en un estudio de madera cálida iluminado por rayos de sol.',
   },
   {
     id: 'guitarra',
@@ -67,7 +68,8 @@ export const CLASSES: readonly InstrumentClass[] = [
     ages: 'Desde los 7 años',
     teacher: 'Andrés Rojas',
     image: '/assets/img/clase-guitarra',
-    imageAlt: 'Guitarra acústica de madera clara apoyada en su soporte, bajo un foco cálido.',
+    imageAlt:
+      'Guitarra acústica de madera clara en su soporte junto a plantas y luz cálida de estudio.',
   },
   {
     id: 'bateria',
@@ -84,7 +86,8 @@ export const CLASSES: readonly InstrumentClass[] = [
     ages: 'Desde los 7 años',
     teacher: 'Andrés Rojas',
     image: '/assets/img/clase-bateria',
-    imageAlt: 'Batería cobriza con platillos dorados en un escenario en penumbra.',
+    imageAlt:
+      'Batería acústica de madera cobriza con platillos dorados en un salón luminoso con paneles de roble.',
   },
 ];
 
@@ -116,6 +119,7 @@ export const FACTS: readonly { value: string; label: string }[] = [
 export const TEAM: readonly {
   name: string;
   initials: string;
+  portrait: string;
   role: string;
   instrument: Instrument;
   bio: string;
@@ -123,6 +127,7 @@ export const TEAM: readonly {
   {
     name: 'Laura Méndez',
     initials: 'LM',
+    portrait: '/assets/img/profe-laura.webp',
     role: 'Piano',
     instrument: 'piano',
     bio: 'Pianista y pedagoga. Le gusta que cada estudiante toque una canción completa desde el primer mes.',
@@ -130,6 +135,7 @@ export const TEAM: readonly {
   {
     name: 'Andrés Rojas',
     initials: 'AR',
+    portrait: '/assets/img/profe-andres.webp',
     role: 'Guitarra y batería',
     instrument: 'guitarra',
     bio: 'Músico de sesión. Dirige el ensamble de los sábados y arma las bandas de la academia.',
@@ -137,6 +143,7 @@ export const TEAM: readonly {
   {
     name: 'Sofía Herrera',
     initials: 'SH',
+    portrait: '/assets/img/profe-sofia.webp',
     role: 'Canto',
     instrument: 'canto',
     bio: 'Cantante y docente de técnica vocal. Trabaja con niños, jóvenes y adultos que empiezan de cero.',
